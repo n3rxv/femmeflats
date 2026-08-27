@@ -430,6 +430,65 @@ body {
 .rf-readonly span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rf-readonly svg { flex-shrink: 0; opacity: 0.75; }
 
+/* Date of birth: three fields plus a calendar button */
+.rf-dob {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px 6px 14px;
+  border: 1.5px solid rgba(168, 184, 168, 0.45);
+  border-radius: 100px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rf-dob:focus-within {
+  border-color: var(--sage-deep);
+  background: rgba(107, 127, 107, 0.04);
+}
+.rf-dob-seg {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 7px 0;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sage-dark);
+  font-variant-numeric: tabular-nums;
+}
+.rf-dob-seg::placeholder { color: var(--sage-mid); font-weight: 400; }
+.rf-dob-sep { color: var(--sage-mid); font-size: 14px; }
+
+.rf-dob-cal {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--sage-deep);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.rf-dob-cal:hover { background: rgba(107, 127, 107, 0.1); }
+
+/* Kept rendered so showPicker() has something to open, and anchored here so
+   the calendar drops beneath the field rather than the corner of the page. */
+.rf-dob-native {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: none;
+  padding: 0;
+}
+
 .rf-age {
   margin-top: 3px;
   font-size: 12px;
