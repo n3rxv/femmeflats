@@ -1465,14 +1465,58 @@ body {
 
 
 
+/* One height, one radius, one icon size across all three, so they read as a
+   set rather than three unrelated controls. */
 .deck-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.4fr;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
-  max-width: 380px;
   margin: 22px auto 0;
 }
-.deck-actions > * { font-size: 12.5px; padding: 12px 10px; }
+.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(168, 184, 168, 0.55);
+  background: transparent;
+  color: var(--sage-deep);
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
+}
+.act svg { flex-shrink: 0; }
+.act:hover {
+  border-color: var(--sage-deep);
+  background: rgba(107, 127, 107, 0.06);
+  color: var(--sage-dark);
+}
+/* Wishlisted reads through the sand accent and a filled heart, not a shout. */
+.act[data-on="true"] {
+  border-color: rgba(168, 137, 94, 0.6);
+  background: rgba(196, 168, 130, 0.14);
+  color: var(--sand-dark);
+}
+.act-primary {
+  padding: 0 26px;
+  border-color: var(--sage-deep);
+  background: var(--sage-deep);
+  color: var(--ivory);
+  font-weight: 600;
+}
+.act-primary:hover {
+  border-color: var(--sage-dark);
+  background: var(--sage-dark);
+  color: var(--ivory);
+}
 
 @media (max-width: 460px) {
   .deck-actions { grid-template-columns: 1fr 1fr; }

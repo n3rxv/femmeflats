@@ -1,5 +1,5 @@
 "use client";
-import { CITY, type Profile } from "./profiles";
+import { CITY, rentShort, type Profile } from "./profiles";
 
 /* Square cover, details underneath — the shape record shops and music apps
    settled on, because a square crops predictably and a whole shelf of them
@@ -27,7 +27,7 @@ export default function GridCard({ p, onOpen }: { p: Profile; onOpen: () => void
       <div className="gc-meta">
         <span className="gc-name">{p.name}<em>{p.age}</em></span>
         <span className="gc-sub">{p.locality}, {CITY}</span>
-        <span className="gc-rent">{p.rent}<small> / mo</small></span>
+        <span className="gc-rent">{rentShort(p)}<small> / mo</small></span>
       </div>
     </button>
   );

@@ -1,50 +1,6 @@
-import { CITY, type Profile } from "./profiles";
+import { CITY, rentRange, type Profile } from "./profiles";
 
 export const INFO_LABELS = ["01 · Photo", "02 · How she lives", "03 · The flat", "04 · About her", "05 · Won't budge on"];
-
-/* The face shown in the pack of profiles — one card per person. */
-export function ProfileCard({ p }: { p: Profile }) {
-  return (
-    <div className="deck-photo">
-      {/* eslint-disable-next-line @next/next/no-img-element -- remote mock avatars, and images.unoptimized is on, so next/image buys nothing here */}
-      <img src={p.photo} alt="" />
-      {/* Pulls wildly different stock photos toward one palette. */}
-      <div className="deck-photo-grade" />
-      <div className="deck-photo-veil" />
-
-      <div className="deck-photo-top">
-        <MatchRing value={p.match} />
-        {p.verified && (
-          <span className="deck-verified-pill">
-            <Check /> Verified
-          </span>
-        )}
-      </div>
-
-      <div className="deck-photo-meta">
-        <div className="deck-photo-tags">
-          {p.preferences.slice(0, 3).map((t) => <span key={t}>{t}</span>)}
-        </div>
-        <div className="deck-photo-row">
-          <div className="deck-id">
-            <h2 className="font-display deck-name">{p.name}<em>{p.age}</em></h2>
-            <div className="deck-place">
-              <Pin /> {p.locality}
-            </div>
-          </div>
-          <span className="deck-active">
-            <i style={{ background: p.activeDot }} />
-            {p.activeStatus.replace("Active ", "")}
-          </span>
-        </div>
-        <div className="deck-photo-foot">
-          <span className="deck-photo-rent">{p.rent}<small> / mo</small></span>
-          <span className="deck-open">Open <Arrow /></span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* Match as a dial rather than a number in a box — readable at a glance
    even on the shrunken cards further back in the rack. */
@@ -80,14 +36,6 @@ function Check() {
   return (
     <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.5}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
 }
@@ -169,9 +117,7 @@ export function InfoCard({ index, p }: { index: number; p: Profile }) {
       return (
         <Face n={3} title="The flat">
           <div className="deck-rent">
-            <span className="font-display">
-              <i>₹</i>{p.rent.replace("₹", "")}
-            </span>
+            <span className="font-display">{rentRange(p)}</span>
             <small>per month, per person</small>
           </div>
           <Rows rows={[["Area", `${p.locality}, ${CITY}`], ["Setup", p.lookingFor], ["Move-in", p.moveIn]]} />

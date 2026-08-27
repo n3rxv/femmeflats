@@ -12,12 +12,13 @@ import Footer from "../components/Footer";
    actually asks while flat-hunting. */
 const SORTS = [
   { key: "match", label: "Best match", fn: (a: Profile, b: Profile) => b.match - a.match },
-  { key: "rent-low", label: "Rent: low first", fn: (a: Profile, b: Profile) => rupees(a) - rupees(b) },
-  { key: "rent-high", label: "Rent: high first", fn: (a: Profile, b: Profile) => rupees(b) - rupees(a) },
+  { key: "rent-low", label: "Rent: low first", fn: (a: Profile, b: Profile) => a.budgetLow - b.budgetLow },
+  { key: "rent-high", label: "Rent: high first", fn: (a: Profile, b: Profile) => b.budgetHigh - a.budgetHigh },
   { key: "active", label: "Recently active", fn: (a: Profile, b: Profile) => recency(a) - recency(b) },
 ] as const;
 
-const rupees = (p: Profile) => Number(p.rent.replace(/[^\d]/g, ""));
+/* Sort on the ceiling one way and the floor the other, so each order answers
+   the question it's actually asked. */
 const recency = (p: Profile) => {
   const s = p.activeStatus;
   if (s.includes("today")) return 0;
@@ -73,15 +74,19 @@ export default function BrowsePage() {
         </div>
 
         <div className="deck-actions">
-          <button className="btn-ghost" onClick={() => setOpen(null)}>Back</button>
+          <button className="act" onClick={() => setOpen(null)}>
+            <Chevron /> Back
+          </button>
           <button
-            className="btn-ghost"
+            className="act"
+            data-on={saved.includes(p.id)}
             onClick={() => setSaved((s) => (s.includes(p.id) ? s.filter((x) => x !== p.id) : [...s, p.id]))}
           >
-            {saved.includes(p.id) ? "♥ Wishlisted" : "♡ Wishlist"}
+            <Heart filled={saved.includes(p.id)} />
+            {saved.includes(p.id) ? "Wishlisted" : "Wishlist"}
           </button>
-          <Link href="/signup" className="btn-primary" style={{ textAlign: "center" }}>
-            Message {p.name.split(" ")[0]} →
+          <Link href="/signup" className="act act-primary">
+            <Bubble /> Chat with {p.name.split(" ")[0]}
           </Link>
         </div>
       </Shell>
@@ -136,6 +141,22 @@ function Shell({ children, saved }: { children: React.ReactNode; saved: number }
       </main>
       <Footer />
     </div>
+  );
+}
+
+function Heart({ filled }: { filled: boolean }) {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.8}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20.8 5.6a5.5 5.5 0 00-7.8 0L12 6.6l-1-1a5.5 5.5 0 10-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 000-7.8z" />
+    </svg>
+  );
+}
+
+function Bubble() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20 15a2 2 0 01-2 2H8l-4 4V5a2 2 0 012-2h12a2 2 0 012 2z" />
+    </svg>
   );
 }
 
