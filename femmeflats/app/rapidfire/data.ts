@@ -12,9 +12,25 @@ export type Question = {
   key: string;
   q: string;
   sub?: string;
-  kind?: "single" | "multi";
+  kind?: "single" | "multi" | "text" | "range";
   options: Option[];
+  /* Free text: no fixed options, so no tag or limit can be derived — the
+     answer is whatever she writes. */
+  text?: { placeholder: string };
+  /* A slider instead of brackets, with its own tag and limit derived from
+     the number rather than looked up in a list. */
+  range?: {
+    min: number;
+    max: number;
+    step: number;
+    init: number;
+    format: (n: number) => string;
+    tag: (n: number) => string;
+    limit: (n: number) => string;
+  };
 };
+
+export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 /* Card zero — branches the whole downstream experience, so it sits
    ahead of the preference cards rather than inside them. */
@@ -41,12 +57,10 @@ export const QUESTIONS: Question[] = [
   {
     key: "work",
     q: "How do your weekdays run?",
-    options: [
-      { v: "wfh", label: "Work from home", hint: "I'm around all day", tag: "WFH", limit: "Weekday quiet while I work" },
-      { v: "office", label: "Office, 9 to 6", tag: "Office goer" },
-      { v: "hybrid", label: "Hybrid", hint: "A bit of both", tag: "Hybrid" },
-      { v: "student", label: "Student", tag: "Student" },
-    ],
+    sub: "In your own words — shift timings, days in office, whatever shapes your week.",
+    kind: "text",
+    text: { placeholder: "10am to 7pm, three days in office" },
+    options: [],
   },
   {
     key: "diet",
@@ -144,13 +158,18 @@ export const QUESTIONS: Question[] = [
   {
     key: "budget",
     q: "Monthly budget, per person?",
-    sub: "Rent and basics. This is only used to match you, and never shown as a number.",
-    options: [
-      { v: "8_12", label: "₹8,000 – ₹12,000", tag: "₹8–12k", limit: "Rent stays under ₹12k" },
-      { v: "12_18", label: "₹12,000 – ₹18,000", tag: "₹12–18k", limit: "Rent stays under ₹18k" },
-      { v: "18_25", label: "₹18,000 – ₹25,000", tag: "₹18–25k", limit: "Rent stays under ₹25k" },
-      { v: "25_plus", label: "₹25,000+", tag: "₹25k+", limit: "Rent can go above ₹25k" },
-    ],
+    sub: "Rent and basics. Used only to match you — it never appears on your profile.",
+    kind: "range",
+    range: {
+      min: 5000,
+      max: 50000,
+      step: 500,
+      init: 15000,
+      format: rupees,
+      tag: (n) => rupees(n),
+      limit: (n) => `Rent stays under ${rupees(n)}`,
+    },
+    options: [],
   },
   {
     key: "languages",
