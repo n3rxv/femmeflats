@@ -772,10 +772,11 @@ body {
   border-bottom: 1px solid rgba(168, 184, 168, 0.28);
 }
 .gp-saved {
+  text-align: right;
+  margin-bottom: 14px;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--sage-muted);
-  white-space: nowrap;
 }
 
 .gp {
@@ -1584,3 +1585,77 @@ body {
   border-color: var(--sage-deep);
   color: var(--sage-dark);
 }
+
+/* ── Site navbar ────────────────────────────────────────── */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: var(--nav-h);
+  padding: 18px 32px;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(168, 184, 168, 0.25);
+  background: rgba(232, 237, 230, 0.88);
+  backdrop-filter: blur(10px);
+}
+.site-nav-mark {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  letter-spacing: -0.3px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.site-nav-links { display: flex; gap: 28px; align-items: center; }
+.site-nav-cta { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+
+/* Every page sits below it. */
+.below-nav { padding-top: var(--nav-h); }
+
+/* The back controls were pinned to the very top, where the nav now is. */
+.rf-back-fixed { top: calc(var(--nav-h) + 18px) !important; }
+
+@media (max-width: 720px) {
+  .site-nav { padding: 14px 18px; }
+  .site-nav-links { display: none; }
+}
+
+/* ── Site footer ────────────────────────────────────────── */
+.site-foot {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 15px clamp(24px, 4vw, 64px);
+  border-top: 1px solid rgba(168, 184, 168, 0.32);
+}
+.site-foot-mark { display: flex; align-items: baseline; gap: 13px; }
+.site-foot-mark .font-display {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  letter-spacing: -0.2px;
+}
+.site-foot-mark span:last-child { font-size: 11.5px; color: var(--sage-mid); }
+.site-foot nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.site-foot .footer-link { font-size: 12.5px; }
+
+/* Nav is fixed and the footer sits at the bottom, so pages are a column with
+   the content stretching between them. */
+.page-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-h);
+}
+.page-shell > main { flex: 1; }

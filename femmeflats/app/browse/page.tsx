@@ -5,6 +5,8 @@ import GridCard from "./GridCard";
 import { IdentityCard, InfoCard, INFO_LABELS } from "./cards";
 import { CITY, PROFILES, type Profile } from "./profiles";
 import MapBackdrop from "../components/MapBackdrop";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 
 /* Sorting is real, not decorative — each of these answers a question someone
    actually asks while flat-hunting. */
@@ -125,21 +127,14 @@ export default function BrowsePage() {
 
 function Shell({ children, saved }: { children: React.ReactNode; saved: number }) {
   return (
-    <div style={{ minHeight: "100dvh" }}>
+    <div className="page-shell" style={{ overflowX: "clip" }}>
       <MapBackdrop />
-      <header className="gp-nav">
-        <Link href="/" style={{ textDecoration: "none" }}>
-          <span className="font-display" style={{ fontSize: "18px", fontWeight: 700, color: "var(--sage-dark)" }}>
-            FemmeFlats
-          </span>
-        </Link>
-        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-          {saved > 0 && <span className="gp-saved">{saved} wishlisted</span>}
-          <Link href="/login" className="btn-ghost" style={{ fontSize: "12px", padding: "8px 16px" }}>Log in</Link>
-          <Link href="/signup" className="btn-primary" style={{ fontSize: "12px", padding: "8px 16px" }}>Join free</Link>
-        </div>
-      </header>
-      <main className="gp">{children}</main>
+      <Nav />
+      <main className="gp">
+        {saved > 0 && <p className="gp-saved">{saved} wishlisted</p>}
+        {children}
+      </main>
+      <Footer />
     </div>
   );
 }
