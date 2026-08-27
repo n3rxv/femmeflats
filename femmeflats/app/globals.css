@@ -674,33 +674,47 @@ body {
 }
 
 /* ── Opened profile: five cards, all open ─────────────── */
+/* Five is an awkward number in an even grid — the fifth card orphans onto its
+   own row. So the photo isn't one of the five: it runs tall down the left and
+   the four text cards sit beside it two-up, which fills the block exactly and
+   gives the portrait back the presence it loses at column width. */
 .sp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+  grid-template-columns: 1.15fr 1fr 1fr;
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
+.sp-card:first-child { grid-row: 1 / span 2; }
 
-/* Same mount as the stacked design — ivory matte, content inset inside it —
-   just sitting still in a grid instead of fanned. */
 .sp-card {
+  display: flex;
   background: linear-gradient(178deg, #FCFBF7 0%, var(--ivory) 42%);
   border: 1px solid rgba(168, 184, 168, 0.32);
   border-radius: 22px;
   padding: 6px;
   box-shadow: 0 1px 2px rgba(45, 58, 45, 0.04), 0 14px 40px rgba(45, 58, 45, 0.1);
 }
+/* Heights follow the content rather than a fixed 460px, so the shorter cards
+   stop carrying a block of dead space under them. */
 .sp-body {
   position: relative;
-  height: 460px;
+  flex: 1;
+  min-height: 232px;
   border-radius: 17px;
   overflow: hidden;
   background: var(--ivory);
 }
+.sp-card:first-child .sp-body { min-height: 420px; }
 
-@media (max-width: 560px) {
+@media (max-width: 1000px) {
+  .sp-grid { grid-template-columns: 1fr 1fr; }
+  /* Too narrow to run tall — the portrait goes full width across the top. */
+  .sp-card:first-child { grid-row: auto; grid-column: 1 / -1; }
+  .sp-card:first-child .sp-body { min-height: 0; height: 320px; }
+}
+
+@media (max-width: 600px) {
   .sp-grid { grid-template-columns: 1fr; }
-  .sp-body { height: 420px; }
 }
 
 /* Photo card ─────────────────────────────────────────── */
