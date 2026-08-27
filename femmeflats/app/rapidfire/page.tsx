@@ -135,7 +135,7 @@ export default function RapidfirePage() {
           margin: "auto",
           padding: "30px 30px 26px",
           width: "100%",
-          maxWidth: "400px",
+          maxWidth: onDealbreakers ? "740px" : "400px",
           display: "flex",
           flexDirection: "column",
           gap: "24px",
@@ -174,7 +174,7 @@ export default function RapidfirePage() {
           />
         ) : onDealbreakers ? (
           <>
-            <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "9px", maxWidth: "58ch" }}>
               <h1 className="font-display" style={headingStyle}>Non-negotiables</h1>
               <p style={subStyle}>
                 Based on what you told us. Pick up to {MAX_DEALBREAKERS} you won&apos;t bend on. We&apos;ll never show you
@@ -189,7 +189,7 @@ export default function RapidfirePage() {
               </p>
             ) : (
               <>
-                <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
+                <div className="rf-limits">
                   {limits.map(({ key, text }) => {
                     const selected = dealbreakers.includes(key);
                     return (
