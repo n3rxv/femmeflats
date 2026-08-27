@@ -10,7 +10,11 @@ export default function GridCard({ p, onOpen }: { p: Profile; onOpen: () => void
       <div className="gc-art">
         {/* eslint-disable-next-line @next/next/no-img-element -- remote mock avatars, and images.unoptimized is on, so next/image buys nothing here */}
         <img src={p.photo} alt="" />
-        <span className="gc-match">{p.match}%</span>
+        <span className="gc-match">
+          {p.match}%
+          {/* Clipped, not hidden, so it still reads to a screen reader. */}
+          <b>match</b>
+        </span>
         {p.verified && (
           <span className="gc-check">
             {/* Always in the DOM, just clipped — so it reads to a screen
