@@ -4,16 +4,27 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import MapBackdrop from "../components/MapBackdrop";
 import { INTENT, QUESTIONS, TAG_PRIORITY, MAX_DEALBREAKERS, type Question } from "./data";
+import {
+  ACCOUNT, DETAIL_CARDS, EMPTY_DETAILS, MIN_AGE,
+  ageFrom, detailValid, type Details,
+} from "./account";
 
-/* intent + the preference cards + the deal-breaker card */
+/* intent + the preference cards, then the deal-breaker card, then the
+   identity cards — one continuous run so the progress bar means something. */
 const CARDS: Question[] = [INTENT, ...QUESTIONS];
-const TOTAL = CARDS.length + 1;
 const DEALBREAKER_STEP = CARDS.length;
+const DETAIL_STEP = DEALBREAKER_STEP + 1;
+const TOTAL = DETAIL_STEP + DETAIL_CARDS.length;
 
 type Answers = Record<string, string | string[]>;
-type Session = { step: number; answers: Answers; dealbreakers: string[] };
+type Session = {
+  step: number;
+  answers: Answers;
+  dealbreakers: string[];
+  details: Details;
+};
 
-const EMPTY: Session = { step: 0, answers: {}, dealbreakers: [] };
+const EMPTY: Session = { step: 0, answers: {}, dealbreakers: [], details: EMPTY_DETAILS };
 
 export default function RapidfirePage() {
   const router = useRouter();
@@ -21,7 +32,7 @@ export default function RapidfirePage() {
      yet, so they go to the backend rather than storage when /browse starts filtering. */
   const [session, setSession] = useState<Session>(EMPTY);
   const [dir, setDir] = useState<"fwd" | "back">("fwd");
-  const { step, answers, dealbreakers } = session;
+  const { step, answers, dealbreakers, details } = session;
 
   const goBack = () => {
     if (step === 0) return;
@@ -56,11 +67,17 @@ export default function RapidfirePage() {
     }
   };
 
+  const setDetail = (k: keyof Details, v: string) =>
+    setSession({ ...session, details: { ...details, [k]: v } });
+
   const finish = () => router.push("/browse");
 
   const progress = ((step + 1) / TOTAL) * 100;
   const card = CARDS[step];
   const onDealbreakers = step === DEALBREAKER_STEP;
+  const detailCard = step >= DETAIL_STEP ? DETAIL_CARDS[step - DETAIL_STEP] : null;
+  const age = ageFrom(details.dob);
+  const lastStep = step === TOTAL - 1;
 
   /* Her answers restated as hard limits. Answers with no sensible limit
      (what she eats, how much she works out) never reach this card. */
@@ -129,12 +146,21 @@ export default function RapidfirePage() {
               whiteSpace: "nowrap",
               fontVariantNumeric: "tabular-nums",
             }}>
-              {onDealbreakers ? "LAST ONE" : `${step + 1} / ${TOTAL}`}
+              {lastStep ? "LAST ONE" : `${step + 1} / ${TOTAL}`}
             </span>
           </div>
         </div>
 
-        {onDealbreakers ? (
+        {detailCard ? (
+          <DetailFace
+            card={detailCard}
+            details={details}
+            age={age}
+            onChange={setDetail}
+            onNext={() => (lastStep ? finish() : goNext())}
+            lastStep={lastStep}
+          />
+        ) : onDealbreakers ? (
           <>
             <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
               <h1 className="font-display" style={headingStyle}>Your hard limits</h1>
@@ -181,7 +207,7 @@ export default function RapidfirePage() {
             )}
 
             <div style={{ display: "flex", flexDirection: "column", gap: "13px", alignItems: "center" }}>
-              <button className="btn-primary" style={ctaStyle} onClick={finish}>
+              <button className="btn-primary" style={ctaStyle} onClick={() => goNext()}>
                 {dealbreakers.length > 0 ? "Lock these in" : "Skip for now"}
               </button>
               <span style={{ fontSize: "11px", color: "var(--sage-muted)" }}>
@@ -245,6 +271,133 @@ export default function RapidfirePage() {
         )}
       </div>
     </div>
+  );
+}
+
+function DetailFace({
+  card,
+  details,
+  age,
+  onChange,
+  onNext,
+  lastStep,
+}: {
+  card: (typeof DETAIL_CARDS)[number];
+  details: Details;
+  age: number | null;
+  onChange: (k: keyof Details, v: string) => void;
+  onNext: () => void;
+  lastStep: boolean;
+}) {
+  const ok = detailValid(card, details);
+  const copy = {
+    name: ["What should we call you?", "Pulled from your Google account. Change it if it's not how you'd introduce yourself."],
+    dob: ["When were you born?", "Only your age is ever shown on your profile, never the date."],
+    phone: ["Your mobile number", "Used for verification and nothing else. It stays hidden until you choose to share it."],
+    email: ["Signed in as", "This is the Google account you joined with, so it can't be changed here."],
+  }[card];
+
+  return (
+    <>
+      <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
+        <h1 className="font-display" style={headingStyle}>{copy[0]}</h1>
+        <p style={subStyle}>{copy[1]}</p>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        {card === "name" && (
+          <>
+            <Field label="First name" required>
+              <input
+                className="rf-input" value={details.first} autoComplete="given-name"
+                onChange={(e) => onChange("first", e.target.value)}
+              />
+            </Field>
+            <Field label="Middle name" hint="(optional)">
+              <input
+                className="rf-input" value={details.middle} autoComplete="additional-name"
+                onChange={(e) => onChange("middle", e.target.value)}
+              />
+            </Field>
+            <Field label="Last name" required>
+              <input
+                className="rf-input" value={details.last} autoComplete="family-name"
+                onChange={(e) => onChange("last", e.target.value)}
+              />
+            </Field>
+          </>
+        )}
+
+        {card === "dob" && (
+          <Field label="Date of birth" required>
+            <input
+              className="rf-input" type="date" value={details.dob}
+              max={new Date().toISOString().slice(0, 10)}
+              onChange={(e) => onChange("dob", e.target.value)}
+            />
+            {age !== null && (
+              <span className="rf-age" data-bad={age < MIN_AGE}>
+                {age < MIN_AGE
+                  ? `FemmeFlats is for ${MIN_AGE} and over`
+                  : `That makes you ${age}`}
+              </span>
+            )}
+          </Field>
+        )}
+
+        {card === "phone" && (
+          <Field label="Mobile number" required>
+            <div className="rf-input-row">
+              <span className="rf-prefix">+91</span>
+              <input
+                className="rf-input" type="tel" inputMode="numeric" value={details.phone}
+                placeholder="98765 43210" maxLength={10} autoComplete="tel-national"
+                onChange={(e) => onChange("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
+              />
+            </div>
+          </Field>
+        )}
+
+        {card === "email" && (
+          <Field label="Email">
+            <div className="rf-readonly">
+              <span>{ACCOUNT.email}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                <rect x="4" y="11" width="16" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 018 0v3" />
+              </svg>
+            </div>
+          </Field>
+        )}
+      </div>
+
+      <button className="btn-primary" style={ctaStyle} disabled={!ok} onClick={onNext}>
+        {lastStep ? "Finish and start browsing" : "Continue"}
+      </button>
+    </>
+  );
+}
+
+function Field({
+  label,
+  required,
+  hint,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="rf-field">
+      <span className="rf-label">
+        {label}
+        {required && <b>*</b>}
+        {hint && <i>{hint}</i>}
+      </span>
+      {children}
+    </label>
   );
 }
 
