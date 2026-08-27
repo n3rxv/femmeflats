@@ -842,11 +842,19 @@ body {
   color: var(--ivory);
 }
 
-/* A shelf you push sideways, and a grid you scan downward. */
+/* A shelf you push sideways, and a grid you scan downward — same card in both,
+   so the two sections have to agree on one width. The grid can't use 1fr for
+   that: it would stretch its columns while the shelf's stayed fixed, which is
+   exactly how they drifted apart. 211px lands five across in the 1180px
+   container with a pixel to spare. */
+.gp {
+  --gc-w: 211px;
+}
+
 .gp-shelf {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 196px;
+  grid-auto-columns: var(--gc-w);
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
@@ -859,7 +867,9 @@ body {
 
 .gp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(186px, 1fr));
+  grid-template-columns: repeat(auto-fill, var(--gc-w));
+  /* Leftover goes to the gaps, so both edges still line up with the heading. */
+  justify-content: space-between;
   gap: 18px 16px;
 }
 
@@ -968,8 +978,7 @@ body {
 .gc-rent small { font-size: 10px; font-weight: 400; color: var(--sage-muted); }
 
 @media (max-width: 560px) {
-  .gp { padding: 30px 18px 70px; }
-  .gp-grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+  .gp { padding: 30px 18px 70px; --gc-w: 150px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
