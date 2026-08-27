@@ -109,6 +109,8 @@ export function IdentityCard({ p }: { p: Profile }) {
         <div className="sp-id-active"><i style={{ background: p.activeDot }} />{p.activeStatus}</div>
       </div>
 
+      <p className="font-display sp-id-quote">&ldquo;{p.bio}&rdquo;</p>
+
       <div className="sp-id-side">
         <MatchRing value={p.match} dark />
         {p.verified && <span className="sp-id-verified"><Check /> Verified</span>}
@@ -179,7 +181,6 @@ export function InfoCard({ index, p }: { index: number; p: Profile }) {
     case 3:
       return (
         <Face n={4} title="About her">
-          <p className="font-display deck-bio">&ldquo;{p.bio}&rdquo;</p>
           <Rows rows={[["Work", p.work], ["Studied", p.college], ["Zodiac", p.zodiac], ["Speaks", p.languages.join(", ")]]} />
         </Face>
       );

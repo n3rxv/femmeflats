@@ -713,7 +713,6 @@ body {
 .sp-body .deck-rows > div { padding: 9px 0; gap: 12px; }
 .sp-body .deck-rows dt { font-size: 11px; }
 .sp-body .deck-rows dd { font-size: 12px; }
-.sp-body .deck-bio { font-size: 15px; line-height: 1.45; }
 .sp-body .deck-rent span { font-size: 34px; }
 .sp-body .deck-pills { gap: 7px; }
 .sp-body .deck-pills .preference-tag { font-size: 11.5px; padding: 7px 12px; }
@@ -753,7 +752,7 @@ body {
   filter: saturate(0.82) contrast(1.04);
 }
 
-.sp-id-main { flex: 1; min-width: 0; }
+.sp-id-main { flex: 0 1 auto; min-width: 0; }
 .sp-id-name {
   font-size: 27px;
   font-weight: 600;
@@ -790,6 +789,19 @@ body {
 }
 .sp-id-active i { width: 6px; height: 6px; border-radius: 50%; }
 
+/* Her own words sit beside her name rather than buried in a column card —
+   the strip had the width for them and "About her" is stronger as plain facts. */
+.sp-id-quote {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding-left: 22px;
+  border-left: 1px solid rgba(196, 168, 130, 0.5);
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: var(--sage-dark);
+  letter-spacing: -0.005em;
+}
+
 .sp-id-side {
   display: flex;
   align-items: center;
@@ -813,6 +825,19 @@ body {
 
 @media (max-width: 1040px) {
   .sp-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 1040px) {
+  /* Not enough width for a third column — the quote drops under her name. */
+  .sp-id { flex-wrap: wrap; }
+  .sp-id-quote {
+    flex-basis: 100%;
+    order: 3;
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: none;
+    border-top: 1px solid rgba(196, 168, 130, 0.5);
+  }
 }
 
 @media (max-width: 620px) {
@@ -1057,14 +1082,6 @@ body {
 }
 .deck-rows dt { font-size: 11.5px; color: var(--sage-muted); flex-shrink: 0; }
 .deck-rows dd { font-size: 12.5px; color: var(--sage-dark); font-weight: 500; text-align: right; }
-
-/* Her own words, set as a pull-quote rather than body copy. */
-.deck-bio {
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--sage-dark);
-  letter-spacing: -0.005em;
-}
 
 .deck-limits { display: flex; flex-direction: column; gap: 11px; }
 .deck-limit {
