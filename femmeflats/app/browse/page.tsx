@@ -2,7 +2,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import GridCard from "./GridCard";
-import Fan, { type FanItem } from "./Fan";
 import { InfoCard, INFO_LABELS } from "./cards";
 import { CITY, PROFILES, type Profile } from "./profiles";
 import MapBackdrop from "../components/MapBackdrop";
@@ -27,7 +26,6 @@ const recency = (p: Profile) => {
 export default function BrowsePage() {
   const [sort, setSort] = useState<(typeof SORTS)[number]["key"]>("match");
   const [open, setOpen] = useState<number | null>(null);
-  const [card, setCard] = useState(0);
   const [saved, setSaved] = useState<number[]>([]);
 
   const sorted = useMemo(() => {
@@ -38,19 +36,11 @@ export default function BrowsePage() {
   /* The shelf up top is always the best matches, whatever the grid is sorted by. */
   const top = useMemo(() => [...PROFILES].sort((a, b) => b.match - a.match).slice(0, 8), []);
 
-  const openProfile = (id: number) => { setOpen(id); setCard(0); };
+  const openProfile = (id: number) => setOpen(id);
 
-  /* ── Opened profile: the same five-card rack as the other design ──── */
+  /* ── Opened profile: all five cards laid out at once ──────────────── */
   if (open !== null) {
     const p = PROFILES.find((x) => x.id === open)!;
-    const items: FanItem[] = INFO_LABELS.map((label, i) => ({
-      key: `info-${i}`,
-      slot: i - card,
-      spine: label,
-      spineLight: i === 0,
-      node: <InfoCard index={i} p={p} />,
-    }));
-    const step = (d: number) => setCard((c) => (c + d + INFO_LABELS.length) % INFO_LABELS.length);
 
     return (
       <Shell saved={saved.length}>
@@ -59,25 +49,19 @@ export default function BrowsePage() {
             <Chevron /> All profiles
           </button>
           <h1 className="font-display">{p.name}</h1>
-          <p>{INFO_LABELS.length} cards · swipe or tap to move through</p>
+          <p>Everything about her, side by side</p>
         </div>
 
-        <div className="fan-enter" key={`info-${p.id}`}>
-          <Fan
-            items={items}
-            variant="info"
-            /* Card 1 is her photo: nothing to read, so the rack stays legible.
-               From card 2 on it's text against text, and the neighbours recede. */
-            fade={card === 0 ? "none" : "strong"}
-            onNext={() => step(1)}
-            onPrev={() => step(-1)}
-            onTap={() => step(1)}
-          />
-          <div className="deck-dots">
-            {INFO_LABELS.map((l, i) => (
-              <button key={l} className="deck-dot" data-on={i === card} aria-label={l} onClick={() => setCard(i)} />
-            ))}
-          </div>
+        {/* Nothing is stacked, so nothing needs fading, blurring or swiping —
+            the whole profile is readable in one pass. */}
+        <div className="sp-grid fan-enter" key={`spread-${p.id}`}>
+          {INFO_LABELS.map((label, i) => (
+            <article key={label} className="sp-card">
+              <div className="sp-body">
+                <InfoCard index={i} p={p} />
+              </div>
+            </article>
+          ))}
         </div>
 
         <div className="deck-actions">

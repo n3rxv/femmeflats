@@ -673,100 +673,35 @@ body {
   .gc { transition: none; }
 }
 
-/* ── Profile deck ───────────────────────────────────────── */
-.deck {
-  position: relative;
-  width: 100%;
+/* ── Opened profile: five cards, all open ─────────────── */
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+  gap: 16px;
+  align-items: start;
 }
 
-.deck-card {
-  position: absolute;
-  top: 0;
-  /* Every card hangs off the page centre; its slot transform moves it out
-     from there, so the rack is symmetric about the card in question. */
-  left: 50%;
-  margin-left: -160px;
-  width: 320px;
+/* Same mount as the stacked design — ivory matte, content inset inside it —
+   just sitting still in a grid instead of fanned. */
+.sp-card {
   background: linear-gradient(178deg, #FCFBF7 0%, var(--ivory) 42%);
   border: 1px solid rgba(168, 184, 168, 0.32);
   border-radius: 22px;
-  /* An ivory matte all the way round, like a mounted print. The gap is what
-     stops the card behind reading as stuck to this one's content. */
   padding: 6px;
-  overflow: hidden;
   box-shadow: 0 1px 2px rgba(45, 58, 45, 0.04), 0 14px 40px rgba(45, 58, 45, 0.1);
-  transform-origin: center center;
-  transition:
-    transform 0.44s cubic-bezier(0.34, 1.1, 0.36, 1),
-    opacity 0.3s ease;
-  will-change: transform;
 }
-.deck-card[aria-hidden="false"] {
-  cursor: grab;
-}
-/* No transition while a finger is down, or the cards lag behind the drag. */
-.deck[data-dragging="true"] .deck-card {
-  transition: none;
-}
-.deck[data-dragging="true"] .deck-card[aria-hidden="false"] {
-  cursor: grabbing;
-}
-.deck {
-  touch-action: pan-y;   /* let the page scroll vertically, we own horizontal */
-  user-select: none;
-}
-
-/* Vertical label down the exposed sliver of each card behind the front one. */
-.deck-spine {
-  position: absolute;
-  top: 20px;
-  right: 17px;
-  writing-mode: vertical-rl;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--sage-muted);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  white-space: nowrap;
-}
-.deck-spine[data-light="true"] {
-  color: rgba(248, 246, 240, 0.9);
-  text-shadow: 0 1px 4px rgba(45, 58, 45, 0.5);
-}
-.deck-body {
-  height: 100%;
+.sp-body {
   position: relative;
+  height: 460px;
   border-radius: 17px;
   overflow: hidden;
   background: var(--ivory);
 }
-/* Off-centre copy is smudged so it can't be read alongside the centre card.
-   Transparency alone isn't enough — faded words are still words. */
-.deck[data-fade="soft"] .deck-card:not([data-slot="0"]) .deck-body {
-  filter: blur(1.4px);
-}
-.deck[data-fade="strong"] .deck-card:not([data-slot="0"]) .deck-body {
-  filter: blur(2.6px);
-}
 
-/* Centre card carries its own detail, so its spine stays hidden. */
-.deck-card:not([data-slot="0"]) .deck-spine {
-  opacity: 1;
+@media (max-width: 560px) {
+  .sp-grid { grid-template-columns: 1fr; }
+  .sp-body { height: 420px; }
 }
-/* Cards to the left expose their left edge, so their spine moves across. */
-.deck-spine[data-mirror="true"] {
-  right: auto;
-  left: 17px;
-}
-
-/* The card in question is lifted out of the rack. */
-.deck-card[data-slot="0"] {
-  box-shadow: 0 2px 6px rgba(45, 58, 45, 0.06), 0 26px 60px rgba(45, 58, 45, 0.18);
-}
-
 
 /* Photo card ─────────────────────────────────────────── */
 .deck-photo { position: relative; height: 100%; }
@@ -1032,32 +967,6 @@ body {
 }
 
 /* Card position indicator */
-.deck-dots {
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 22px;
-}
-.deck-dot {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(168, 184, 168, 0.55);
-  cursor: pointer;
-  transition: background 0.2s, transform 0.2s, width 0.24s;
-}
-.deck-dot[data-on="true"] {
-  width: 22px;
-  border-radius: 100px;
-  background: var(--sage-deep);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .deck-card { transition: opacity 0.2s ease; }
-}
-
 /* Level header + transition */
 .deck-head { text-align: center; margin: 0 auto 24px; padding: 0 24px; }
 .deck-head h1 {
