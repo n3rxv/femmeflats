@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import MapBackdrop from "../components/MapBackdrop";
+import BudgetCard from "./BudgetCard";
 import { INTENT, QUESTIONS, WORK, TAG_PRIORITY, MAX_DEALBREAKERS, type Question } from "./data";
 import {
   ACCOUNT, DETAIL_CARDS, EMPTY_DETAILS, MIN_AGE,
@@ -68,14 +69,6 @@ export default function RapidfirePage() {
     } else if (dealbreakers.length < MAX_DEALBREAKERS) {
       setSession({ ...session, dealbreakers: [...dealbreakers, key] });
     }
-  };
-
-  /* Dragging one handle past the other carries it along, which is friendlier
-     than refusing to move. */
-  const setBudget = (card: Question, n: number, which: "low" | "high") => {
-    const [lo, hi] = budget(card, answers);
-    const next: [number, number] = which === "low" ? [n, Math.max(n, hi)] : [Math.min(n, lo), n];
-    setSession({ ...session, answers: { ...answers, [card.key]: `${next[0]}-${next[1]}` } });
   };
 
   const setDetail = (k: keyof Details, v: string) =>
@@ -250,38 +243,13 @@ export default function RapidfirePage() {
               </>
             ) : card.kind === "range" && card.range ? (
               <>
-                <div className="rf-range">
-                  <output className="font-display">
-                    {card.range.format(budget(card, answers)[0])}
-                    <i>to</i>
-                    {card.range.format(budget(card, answers)[1])}
-                  </output>
-
-                  <label className="rf-range-row">
-                    <span>Minimum</span>
-                    <input
-                      type="range"
-                      min={card.range.min} max={card.range.max} step={card.range.step}
-                      value={budget(card, answers)[0]}
-                      onChange={(e) => setBudget(card, Number(e.target.value), "low")}
-                    />
-                  </label>
-
-                  <label className="rf-range-row">
-                    <span>Maximum</span>
-                    <input
-                      type="range"
-                      min={card.range.min} max={card.range.max} step={card.range.step}
-                      value={budget(card, answers)[1]}
-                      onChange={(e) => setBudget(card, Number(e.target.value), "high")}
-                    />
-                  </label>
-
-                  <div className="rf-range-ends">
-                    <span>{card.range.format(card.range.min)}</span>
-                    <span>{card.range.format(card.range.max)}+</span>
-                  </div>
-                </div>
+                <BudgetCard
+                  cfg={card.range}
+                  value={budget(card, answers)}
+                  onChange={([lo, hi]) =>
+                    setSession({ ...session, answers: { ...answers, [card.key]: `${lo}-${hi}` } })
+                  }
+                />
                 <button
                   className="btn-primary"
                   style={ctaStyle}

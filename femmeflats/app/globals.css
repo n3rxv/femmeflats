@@ -445,78 +445,137 @@ body {
 }
 .btn-primary:disabled:hover { background: var(--sage-deep); }
 
-/* Budget slider */
-.rf-range { display: flex; flex-direction: column; gap: 14px; }
-.rf-range output {
+/* ── Budget: two handles on one track, with a ruler ───── */
+.rf-budget { display: flex; flex-direction: column; }
+
+.rf-budget-figures {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 9px;
-  font-size: 27px;
-  font-weight: 700;
-  color: var(--sage-dark);
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
 }
-.rf-range output i {
-  font-style: normal;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  font-weight: 400;
+.rf-budget-to {
+  padding-bottom: 13px;
+  font-size: 12px;
   color: var(--sage-muted);
 }
 
-.rf-range-row { display: flex; flex-direction: column; gap: 7px; }
-.rf-range-row > span {
+.rf-figure { flex: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.rf-figure > span {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sage-muted);
 }
-.rf-range-row input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
+.rf-figure-box {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 9px 14px;
+  border: 1.5px solid rgba(168, 184, 168, 0.45);
+  border-radius: 12px;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rf-figure-box:focus-within {
+  border-color: var(--sage-deep);
+  background: rgba(107, 127, 107, 0.04);
+}
+.rf-figure-box i {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--sage-muted);
+}
+.rf-figure-box input {
   width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two range inputs stacked on one track. Only their thumbs take pointer
+   events, so the track underneath can show the selected band. */
+.rf-slider { position: relative; height: 26px; }
+.rf-slider-track,
+.rf-slider-fill {
+  position: absolute;
+  top: 50%;
   height: 5px;
   border-radius: 100px;
-  background: rgba(168, 184, 168, 0.45);
-  outline: none;
-  cursor: pointer;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
-.rf-range-row input[type="range"]::-webkit-slider-thumb {
+.rf-slider-track { left: 0; right: 0; background: rgba(168, 184, 168, 0.4); }
+.rf-slider-fill { background: var(--sage-deep); }
+
+.rf-slider input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--sage-deep);
-  border: 3px solid var(--ivory);
-  box-shadow: 0 2px 8px rgba(45, 58, 45, 0.28);
+  background: transparent;
+  pointer-events: none;
+}
+/* Low handle sits on top: the two can never cross, so when they meet you grab
+   the lower one and the upper is carried along. */
+.rf-slider input[type="range"]:first-of-type { z-index: 2; }
+
+/* A fader handle rather than a plain dot: a rounded bar with a grip line. */
+.rf-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 15px;
+  height: 26px;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--sand-dark), var(--sand-dark)) center / 1px 9px no-repeat,
+    linear-gradient(180deg, #FCFBF7, var(--ivory));
+  border: 1.5px solid var(--sage-deep);
+  box-shadow: 0 2px 7px rgba(45, 58, 45, 0.22);
   cursor: grab;
 }
-.rf-range-row input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; }
-.rf-range-row input[type="range"]::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--sage-deep);
-  border: 3px solid var(--ivory);
-  box-shadow: 0 2px 8px rgba(45, 58, 45, 0.28);
+.rf-slider input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; }
+.rf-slider input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 15px;
+  height: 26px;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--sand-dark), var(--sand-dark)) center / 1px 9px no-repeat,
+    linear-gradient(180deg, #FCFBF7, var(--ivory));
+  border: 1.5px solid var(--sage-deep);
+  box-shadow: 0 2px 7px rgba(45, 58, 45, 0.22);
   cursor: grab;
-  border-color: var(--ivory);
 }
-.rf-range-row input[type="range"]:focus-visible {
+.rf-slider input[type="range"]:focus-visible::-webkit-slider-thumb {
   outline: 2px solid var(--sage-deep);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
-.rf-range-ends {
-  display: flex;
-  margin-top: -2px;
-  justify-content: space-between;
-  font-size: 11px;
+
+.rf-ruler { width: 100%; height: 8px; margin-top: 4px; display: block; }
+.rf-ruler-labels {
+  position: relative;
+  height: 15px;
+  margin-top: 3px;
+}
+.rf-ruler-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10px;
   color: var(--sage-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .rf-skip {
