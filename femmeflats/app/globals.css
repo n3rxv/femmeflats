@@ -783,10 +783,12 @@ body {
   margin: 0 auto;
   padding: 40px 30px 90px;
 }
-/* Opened profile is a fit-the-screen layout, so it runs tighter. */
-.gp:has(.sp-grid) { padding: 22px 30px 30px; }
-.gp:has(.sp-grid) .deck-head { margin-bottom: 18px; }
-.gp:has(.sp-grid) .deck-actions { margin-top: 18px; }
+/* Opened profile is a fit-the-screen layout, so it runs tighter. Its header is
+   just the back link, which belongs at the left rather than centred. */
+.gp:has(.sp-grid) { padding: 20px 30px 28px; }
+.gp:has(.sp-grid) .deck-head { text-align: left; margin-bottom: 14px; }
+.gp:has(.sp-grid) .deck-back { margin-bottom: 0; }
+.gp:has(.sp-grid) .deck-actions { margin-top: 20px; }
 .gp-head { margin-bottom: 44px; }
 .gp-head h1 {
   font-size: 32px;
@@ -1001,19 +1003,19 @@ body {
 
 /* Tighter than the same face in the stacked design, which had a whole 468px
    card to itself. Scoped here so the other branches are untouched. */
-.sp-body .deck-face { padding: 21px 19px 18px; gap: 14px; }
-.sp-body .deck-face-head { gap: 7px; padding-bottom: 12px; }
-.sp-body .deck-face-title { font-size: 20px; }
-.sp-body .deck-face-body { gap: 14px; }
-.sp-body .deck-face-foot { font-size: 10px; padding-top: 11px; }
-.sp-body .deck-rows > div { padding: 9px 0; gap: 12px; }
-.sp-body .deck-rows dt { font-size: 11px; }
-.sp-body .deck-rows dd { font-size: 12px; }
-.sp-body .deck-rent span { font-size: 34px; }
-.sp-body .deck-pills { gap: 7px; }
-.sp-body .deck-pills .preference-tag { font-size: 11.5px; padding: 7px 12px; }
-.sp-body .deck-limits { gap: 8px; }
-.sp-body .deck-limit { font-size: 12.5px; padding: 10px 12px; }
+.sp-body .deck-face { padding: 26px 22px 22px; gap: 18px; }
+.sp-body .deck-face-head { gap: 8px; padding-bottom: 14px; }
+.sp-body .deck-face-title { font-size: 22px; }
+.sp-body .deck-face-body { gap: 17px; }
+.sp-body .deck-face-foot { font-size: 10.5px; padding-top: 13px; }
+.sp-body .deck-rows > div { padding: 12px 0; gap: 14px; }
+.sp-body .deck-rows dt { font-size: 11.5px; }
+.sp-body .deck-rows dd { font-size: 12.5px; }
+.sp-body .deck-rent span { font-size: 37px; }
+.sp-body .deck-pills { gap: 8px; }
+.sp-body .deck-pills .preference-tag { font-size: 12px; padding: 8px 13px; }
+.sp-body .deck-limits { gap: 10px; }
+.sp-body .deck-limit { font-size: 13px; padding: 12px 14px; line-height: 1.4; }
 
 .sp-grid {
   display: grid;

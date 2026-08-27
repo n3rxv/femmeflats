@@ -44,12 +44,12 @@ export default function BrowsePage() {
 
     return (
       <Shell saved={saved.length}>
+        {/* No name or strapline here: the strip below already carries both, and
+            the height they took is worth more to the four cards. */}
         <div className="deck-head">
           <button className="deck-back" onClick={() => setOpen(null)}>
             <Chevron /> All profiles
           </button>
-          <h1 className="font-display">{p.name}</h1>
-          <p>Everything about her, side by side</p>
         </div>
 
         {/* Nothing is stacked, so nothing needs fading, blurring or swiping —
