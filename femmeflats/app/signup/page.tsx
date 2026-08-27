@@ -1,26 +1,24 @@
 "use client";
 import Link from "next/link";
 import MapBackdrop from "../components/MapBackdrop";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
   const router = useRouter();
 
   return (
-    <div style={{
-      minHeight: "100dvh",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: "24px",
-    }}>
+    <div className="page-shell">
       <MapBackdrop />
+      <Nav />
+      <main style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 24px" }}>
 
       {/* Back */}
       <Link href="/" style={{
         position: "fixed",
-        top: "20px",
-        left: "20px",
+        top: "calc(var(--nav-h) + 18px)",
+        left: "22px",
         display: "flex",
         alignItems: "center",
         gap: "6px",
@@ -135,6 +133,8 @@ export default function SignupPage() {
           </Link>
         </p>
       </div>
+      </main>
+      <Footer />
     </div>
   );
 }

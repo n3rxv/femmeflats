@@ -5,6 +5,8 @@ import Fan, { MOUNTED, type FanItem } from "./Fan";
 import { ProfileCard, InfoCard, INFO_LABELS } from "./cards";
 import { CITY, PROFILES } from "./profiles";
 import MapBackdrop from "../components/MapBackdrop";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
@@ -121,23 +123,11 @@ export default function BrowsePage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ minHeight: "100dvh", overflowX: "clip" }}>
+    <div className="page-shell" style={{ overflowX: "clip" }}>
       <MapBackdrop />
-      <header style={{
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-        padding: "18px 26px", borderBottom: "1px solid rgba(168,184,168,0.28)",
-      }}>
-        <Link href="/" style={{ textDecoration: "none" }}>
-          <span className="font-display" style={{ fontSize: "18px", fontWeight: 700, color: "var(--sage-dark)" }}>
-            FemmeFlats
-          </span>
-        </Link>
-        <div style={{ display: "flex", gap: "10px" }}>
-          <Link href="/login" className="btn-ghost" style={{ fontSize: "12px", padding: "8px 16px" }}>Log in</Link>
-          <Link href="/signup" className="btn-primary" style={{ fontSize: "12px", padding: "8px 16px" }}>Join free</Link>
-        </div>
-      </header>
-      <main style={{ padding: "26px 0 64px" }}>{children}</main>
+      <Nav />
+      <main style={{ padding: "26px 0 48px" }}>{children}</main>
+      <Footer />
     </div>
   );
 }
