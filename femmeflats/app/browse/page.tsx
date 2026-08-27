@@ -121,10 +121,9 @@ export default function BrowsePage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ minHeight: "100dvh", background: "var(--sage)", overflowX: "clip" }}>
+    <div style={{ minHeight: "100dvh", overflowX: "clip" }}>
       <MapBackdrop />
       <header style={{
-        position: "relative", zIndex: 1,
         display: "flex", alignItems: "center", justifyContent: "space-between",
         padding: "18px 26px", borderBottom: "1px solid rgba(168,184,168,0.28)",
       }}>
@@ -138,7 +137,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/signup" className="btn-primary" style={{ fontSize: "12px", padding: "8px 16px" }}>Join free</Link>
         </div>
       </header>
-      <main style={{ position: "relative", zIndex: 1, padding: "26px 0 64px" }}>{children}</main>
+      <main style={{ padding: "26px 0 64px" }}>{children}</main>
     </div>
   );
 }
