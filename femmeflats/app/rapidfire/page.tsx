@@ -82,7 +82,11 @@ export default function RapidfirePage() {
   /* Her answers restated as hard limits. Answers with no sensible limit
      (what she eats, how much she works out) never reach this card. */
   const limits = QUESTIONS.flatMap((q) => {
-    if (q.kind === "multi") return [];
+    if (q.kind === "multi" || q.kind === "text") return [];
+    if (q.kind === "range") {
+      const v = answers[q.key];
+      return v && q.range ? [{ key: q.key, text: q.range.limit(Number(v)) }] : [];
+    }
     const picked = q.options.find((o) => o.v === answers[q.key]);
     return picked?.limit ? [{ key: q.key, text: picked.limit }] : [];
   }).sort((a, b) => TAG_PRIORITY.indexOf(a.key) - TAG_PRIORITY.indexOf(b.key));
@@ -160,7 +164,7 @@ export default function RapidfirePage() {
         ) : onDealbreakers ? (
           <>
             <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
-              <h1 className="font-display" style={headingStyle}>Your hard limits</h1>
+              <h1 className="font-display" style={headingStyle}>Non-negotiables</h1>
               <p style={subStyle}>
                 Based on what you told us. Pick up to {MAX_DEALBREAKERS} you won&apos;t bend on. We&apos;ll never show you
                 someone who clashes with them.
@@ -219,7 +223,44 @@ export default function RapidfirePage() {
               {card.sub && <p style={subStyle}>{card.sub}</p>}
             </div>
 
-            {card.kind === "multi" ? (
+            {card.kind === "text" ? (
+              <>
+                <input
+                  className="rf-input"
+                  value={(answers[card.key] as string) ?? ""}
+                  placeholder={card.text?.placeholder}
+                  autoFocus
+                  onChange={(e) => setSession({ ...session, answers: { ...answers, [card.key]: e.target.value } })}
+                  onKeyDown={(e) => { if (e.key === "Enter") goNext(); }}
+                />
+                <button className="btn-primary" style={ctaStyle} onClick={() => goNext()}>Continue</button>
+              </>
+            ) : card.kind === "range" && card.range ? (
+              <>
+                <div className="rf-range">
+                  <output className="font-display">{card.range.format(rangeValue(card, answers))}</output>
+                  <input
+                    type="range"
+                    min={card.range.min}
+                    max={card.range.max}
+                    step={card.range.step}
+                    value={rangeValue(card, answers)}
+                    onChange={(e) => setSession({ ...session, answers: { ...answers, [card.key]: e.target.value } })}
+                  />
+                  <div className="rf-range-ends">
+                    <span>{card.range.format(card.range.min)}</span>
+                    <span>{card.range.format(card.range.max)}+</span>
+                  </div>
+                </div>
+                <button
+                  className="btn-primary"
+                  style={ctaStyle}
+                  onClick={() => goNext({ ...session, answers: { ...answers, [card.key]: String(rangeValue(card, answers)) } })}
+                >
+                  Continue
+                </button>
+              </>
+            ) : card.kind === "multi" ? (
               <>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                   {card.options.map((o) => {
@@ -396,6 +437,13 @@ function Field({
       {children}
     </label>
   );
+}
+
+/* Untouched sliders still need a position, so fall back to the card's own
+   starting point rather than to zero. */
+function rangeValue(card: Question, answers: Record<string, string | string[]>) {
+  const v = answers[card.key];
+  return v ? Number(v) : (card.range?.init ?? 0);
 }
 
 const headingStyle: React.CSSProperties = {
