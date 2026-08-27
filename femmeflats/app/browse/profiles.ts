@@ -46,7 +46,8 @@ const compact = (n: number) =>
    carries both ends, and "to" reads where a dash looked like a minus sign. */
 export const rentLow = (p: Profile) => `₹${inr(p.budgetLow)}`;
 export const rentHigh = (p: Profile) => inr(p.budgetHigh);
-export const rentShort = (p: Profile) => `₹${compact(p.budgetLow)} to ${compact(p.budgetHigh)}`;
+export const rentShortLow = (p: Profile) => `₹${compact(p.budgetLow)}`;
+export const rentShortHigh = (p: Profile) => compact(p.budgetHigh);
 
 export const PROFILES: Profile[] = [
   {
