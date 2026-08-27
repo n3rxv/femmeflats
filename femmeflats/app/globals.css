@@ -282,13 +282,24 @@ body {
   color: var(--ivory);
 }
 
+/* Three across, so a long list of limits doesn't push the card past the fold.
+   The card widens to match on this step only. */
+.rf-limits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+@media (max-width: 780px) { .rf-limits { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .rf-limits { grid-template-columns: 1fr; } }
+
 /* Multi-select: checklist rows. Squarer than the pills, so "pick several"
    never gets mistaken for "pick one". */
 .rf-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
+  text-wrap: pretty;
   width: 100%;
   text-align: left;
   background: transparent;
