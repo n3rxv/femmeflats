@@ -1,7 +1,11 @@
 "use client";
 import Link from "next/link";
+import MapBackdrop from "../components/MapBackdrop";
+import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
+  const router = useRouter();
+
   return (
     <div style={{
       minHeight: "100dvh",
@@ -11,6 +15,8 @@ export default function SignupPage() {
       justifyContent: "center",
       padding: "24px",
     }}>
+      <MapBackdrop />
+
       {/* Back */}
       <Link href="/" style={{
         position: "fixed",
@@ -31,6 +37,8 @@ export default function SignupPage() {
       </Link>
 
       <div style={{
+        position: "relative",
+        zIndex: 1,
         background: "var(--ivory)",
         borderRadius: "24px",
         padding: "40px 32px",
@@ -75,6 +83,7 @@ export default function SignupPage() {
               color: "var(--sage-dark)",
               transition: "border-color 0.2s, box-shadow 0.2s",
             }}
+            onClick={() => router.push("/rapidfire")}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--sage-deep)";
               (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 2px 12px rgba(107,127,107,0.15)";

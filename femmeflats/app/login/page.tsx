@@ -1,7 +1,11 @@
 "use client";
 import Link from "next/link";
+import MapBackdrop from "../components/MapBackdrop";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+  const router = useRouter();
+
   return (
     <div style={{
       minHeight: "100dvh",
@@ -11,6 +15,8 @@ export default function LoginPage() {
       justifyContent: "center",
       padding: "24px",
     }}>
+      <MapBackdrop />
+
       <Link href="/" style={{
         position: "fixed",
         top: "20px",
@@ -30,6 +36,8 @@ export default function LoginPage() {
       </Link>
 
       <div style={{
+        position: "relative",
+        zIndex: 1,
         background: "var(--ivory)",
         borderRadius: "24px",
         padding: "40px 32px",
@@ -69,6 +77,9 @@ export default function LoginPage() {
             fontWeight: 500,
             color: "var(--sage-dark)",
           }}
+          /* No real auth yet, so there is no returning user to detect —
+             both entry points run the flow. */
+          onClick={() => router.push("/rapidfire")}
         >
           <svg width="18" height="18" viewBox="0 0 48 48">
             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>

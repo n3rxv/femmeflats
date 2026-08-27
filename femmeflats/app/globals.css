@@ -12,6 +12,7 @@
   --sage-mid: #A8B8A8;
   --sage-dark: #2D3A2D;
   --ivory: #F8F6F0;
+  --sage-muted: #5C6D5C; /* secondary copy — --sage-mid fails contrast on ivory */
   --sand: #C4A882;
   --sand-dark: #A8895E;
 }
@@ -209,4 +210,671 @@ body {
   .story-card {
     min-width: 200px;
   }
+}
+
+/* ── Rapidfire ─────────────────────────────────────────── */
+@keyframes rf-enter {
+  from { opacity: 0; transform: translateX(26px) scale(0.995); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes rf-enter-back {
+  from { opacity: 0; transform: translateX(-26px) scale(0.995); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.rf-card {
+  background: var(--ivory);
+  border-radius: 28px;
+  border: 1px solid rgba(168, 184, 168, 0.28);
+  box-shadow: 0 1px 2px rgba(45, 58, 45, 0.03), 0 10px 34px rgba(45, 58, 45, 0.07);
+  animation: rf-enter 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.rf-card[data-dir="back"] {
+  animation-name: rf-enter-back;
+}
+
+/* Progress lives inside the card so it reads as part of the flow. */
+.rf-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 100px;
+  background: rgba(168, 184, 168, 0.3);
+  overflow: hidden;
+}
+.rf-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: var(--sand);
+  transition: width 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Single-select: pills. One tap, card advances. */
+.rf-opt {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1.5px solid rgba(168, 184, 168, 0.45);
+  border-radius: 100px;
+  padding: 15px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sage-dark);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+.rf-opt:hover {
+  border-color: var(--sage-deep);
+  background: rgba(107, 127, 107, 0.05);
+  box-shadow: 0 4px 14px rgba(45, 58, 45, 0.07);
+  transform: translateY(-1px);
+}
+.rf-opt:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: none;
+}
+.rf-opt[data-selected="true"] {
+  background: var(--sage-deep);
+  border-color: var(--sage-deep);
+  color: var(--ivory);
+}
+
+/* Multi-select: checklist rows. Squarer than the pills, so "pick several"
+   never gets mistaken for "pick one". */
+.rf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1.5px solid rgba(168, 184, 168, 0.42);
+  border-radius: 14px;
+  padding: 13px 15px 13px 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sage-dark);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+.rf-row:hover:not(:disabled) {
+  border-color: var(--sage-deep);
+  background: rgba(107, 127, 107, 0.05);
+}
+.rf-row[data-selected="true"] {
+  border-color: var(--sage-deep);
+  background: rgba(107, 127, 107, 0.09);
+}
+.rf-row:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.rf-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(168, 184, 168, 0.75);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.rf-row[data-selected="true"] .rf-check {
+  background: var(--sage-deep);
+  border-color: var(--sage-deep);
+}
+.rf-check svg {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.rf-row[data-selected="true"] .rf-check svg {
+  opacity: 1;
+}
+
+/* Languages — compact chips, since there are a dozen short labels. */
+.rf-chip {
+  background: transparent;
+  border: 1.5px solid rgba(168, 184, 168, 0.45);
+  border-radius: 100px;
+  padding: 9px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sage-dark);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.rf-chip:hover {
+  border-color: var(--sage-deep);
+}
+.rf-chip[data-selected="true"] {
+  background: var(--sage-deep);
+  border-color: var(--sage-deep);
+  color: var(--ivory);
+}
+
+.rf-skip {
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--sage-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+.rf-skip:hover {
+  color: var(--sage-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-card { animation: none; }
+  .rf-fill { transition: none; }
+  .rf-opt:hover { transform: none; }
+}
+
+/* ── Profile deck ───────────────────────────────────────── */
+.deck {
+  position: relative;
+  width: 100%;
+}
+
+.deck-card {
+  position: absolute;
+  top: 0;
+  /* Every card hangs off the page centre; its slot transform moves it out
+     from there, so the rack is symmetric about the card in question. */
+  left: 50%;
+  margin-left: -160px;
+  width: 320px;
+  background: linear-gradient(178deg, #FCFBF7 0%, var(--ivory) 42%);
+  border: 1px solid rgba(168, 184, 168, 0.32);
+  border-radius: 22px;
+  /* An ivory matte all the way round, like a mounted print. The gap is what
+     stops the card behind reading as stuck to this one's content. */
+  padding: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(45, 58, 45, 0.04), 0 14px 40px rgba(45, 58, 45, 0.1);
+  transform-origin: center center;
+  transition:
+    transform 0.44s cubic-bezier(0.34, 1.1, 0.36, 1),
+    opacity 0.3s ease;
+  will-change: transform;
+}
+.deck-card[aria-hidden="false"] {
+  cursor: grab;
+}
+/* No transition while a finger is down, or the cards lag behind the drag. */
+.deck[data-dragging="true"] .deck-card {
+  transition: none;
+}
+.deck[data-dragging="true"] .deck-card[aria-hidden="false"] {
+  cursor: grabbing;
+}
+.deck {
+  touch-action: pan-y;   /* let the page scroll vertically, we own horizontal */
+  user-select: none;
+}
+
+/* Vertical label down the exposed sliver of each card behind the front one. */
+.deck-spine {
+  position: absolute;
+  top: 20px;
+  right: 17px;
+  writing-mode: vertical-rl;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.deck-spine[data-light="true"] {
+  color: rgba(248, 246, 240, 0.9);
+  text-shadow: 0 1px 4px rgba(45, 58, 45, 0.5);
+}
+.deck-body {
+  height: 100%;
+  position: relative;
+  border-radius: 17px;
+  overflow: hidden;
+  background: var(--ivory);
+}
+/* Off-centre copy is smudged so it can't be read alongside the centre card.
+   Transparency alone isn't enough — faded words are still words. */
+.deck[data-fade="soft"] .deck-card:not([data-slot="0"]) .deck-body {
+  filter: blur(1.4px);
+}
+.deck[data-fade="strong"] .deck-card:not([data-slot="0"]) .deck-body {
+  filter: blur(2.6px);
+}
+
+/* Centre card carries its own detail, so its spine stays hidden. */
+.deck-card:not([data-slot="0"]) .deck-spine {
+  opacity: 1;
+}
+/* Cards to the left expose their left edge, so their spine moves across. */
+.deck-spine[data-mirror="true"] {
+  right: auto;
+  left: 17px;
+}
+
+/* The card in question is lifted out of the rack. */
+.deck-card[data-slot="0"] {
+  box-shadow: 0 2px 6px rgba(45, 58, 45, 0.06), 0 26px 60px rgba(45, 58, 45, 0.18);
+}
+
+
+/* Photo card ─────────────────────────────────────────── */
+.deck-photo { position: relative; height: 100%; }
+.deck-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Stock photos arrive in every colour temperature going; pulling the
+     saturation down is half of what makes the rack look like one set. */
+  filter: saturate(0.78) contrast(1.05);
+}
+/* The other half: a sage wash over everything. */
+.deck-photo-grade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(170deg, rgba(107, 127, 107, 0.5), rgba(196, 168, 130, 0.28));
+  mix-blend-mode: soft-light;
+}
+.deck-photo-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(45, 58, 45, 0.5) 0%,
+    rgba(45, 58, 45, 0.12) 26%,
+    rgba(45, 58, 45, 0.02) 42%,
+    rgba(45, 58, 45, 0.62) 74%,
+    rgba(28, 38, 28, 0.9) 100%
+  );
+}
+
+.deck-photo-top {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.deck-ring { position: relative; display: grid; place-items: center; }
+.deck-ring svg { display: block; }
+.deck-ring b {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ivory);
+  letter-spacing: -0.02em;
+}
+
+.deck-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 100px;
+  background: rgba(248, 246, 240, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(248, 246, 240, 0.24);
+  color: var(--ivory);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.deck-photo-meta {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 19px;
+  z-index: 2;
+  color: var(--ivory);
+}
+
+.deck-photo-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 11px; }
+.deck-photo-tags span {
+  padding: 4px 9px;
+  border-radius: 100px;
+  background: rgba(248, 246, 240, 0.15);
+  backdrop-filter: blur(6px);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Name and place own the left; status sits opposite so neither crowds the other. */
+.deck-photo-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.deck-id { min-width: 0; }
+
+.deck-name {
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-shadow: 0 1px 12px rgba(28, 38, 28, 0.45);
+}
+/* Age set back from the name, so the name reads first. */
+.deck-name em {
+  font-style: normal;
+  font-size: 0.6em;
+  font-weight: 400;
+  opacity: 0.72;
+  margin-left: 9px;
+  letter-spacing: 0;
+}
+
+/* Same sand-uppercase treatment as the eyebrow on cards 02-05, so a locality
+   here and a card number there read as one system. */
+.deck-place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sand);
+  text-shadow: 0 1px 8px rgba(28, 38, 28, 0.5);
+}
+.deck-place svg { flex-shrink: 0; opacity: 0.9; }
+
+.deck-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 5px 11px 5px 9px;
+  border-radius: 100px;
+  background: rgba(248, 246, 240, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(248, 246, 240, 0.2);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+.deck-active i { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+.deck-photo-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(248, 246, 240, 0.24);
+}
+.deck-photo-rent { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+.deck-photo-rent small { font-size: 10.5px; font-weight: 400; opacity: 0.72; }
+.deck-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+/* Cards 2-5 — content faces */
+.deck-face {
+  height: 100%;
+  padding: 27px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.deck-face-head {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(196, 168, 130, 0.5);
+}
+.deck-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--sand-dark);
+  font-variant-numeric: tabular-nums;
+}
+.deck-eyebrow i { font-style: normal; opacity: 0.45; }
+.deck-face-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.deck-face-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+.deck-face-foot {
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--sage-muted);
+  padding-top: 14px;
+  border-top: 1px solid rgba(168, 184, 168, 0.28);
+}
+
+.deck-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.deck-pills .preference-tag { font-size: 12.5px; padding: 8px 14px; }
+
+.deck-rent { display: flex; align-items: baseline; gap: 8px; }
+.deck-rent { flex-direction: column; align-items: flex-start; gap: 3px; }
+.deck-rent span { font-size: 42px; font-weight: 700; color: var(--sage-dark); letter-spacing: -0.02em; }
+.deck-rent span i { font-style: normal; font-size: 0.55em; opacity: 0.55; margin-right: 3px; }
+.deck-rent small { font-size: 11px; color: var(--sage-muted); letter-spacing: 0.02em; }
+
+.deck-rows { display: flex; flex-direction: column; }
+.deck-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(168, 184, 168, 0.26);
+}
+.deck-rows dt { font-size: 11.5px; color: var(--sage-muted); flex-shrink: 0; }
+.deck-rows dd { font-size: 12.5px; color: var(--sage-dark); font-weight: 500; text-align: right; }
+
+/* Her own words, set as a pull-quote rather than body copy. */
+.deck-bio {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sage-dark);
+  letter-spacing: -0.005em;
+}
+
+.deck-limits { display: flex; flex-direction: column; gap: 11px; }
+.deck-limit {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sage-dark);
+  background: rgba(107, 127, 107, 0.07);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.deck-limit-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+  flex-shrink: 0;
+}
+
+/* Card position indicator */
+.deck-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 22px;
+}
+.deck-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(168, 184, 168, 0.55);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, width 0.24s;
+}
+.deck-dot[data-on="true"] {
+  width: 22px;
+  border-radius: 100px;
+  background: var(--sage-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card { transition: opacity 0.2s ease; }
+}
+
+/* Level header + transition */
+.deck-head { text-align: center; margin: 0 auto 24px; padding: 0 24px; }
+.deck-head h1 {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin: 0 auto;
+}
+.deck-head p { font-size: 12.5px; color: var(--sage-muted); margin-top: 5px; }
+
+.deck-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sage-deep);
+  cursor: pointer;
+  padding: 0;
+}
+.deck-back:hover { color: var(--sage-dark); }
+
+@keyframes fan-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+.fan-enter { animation: fan-in 0.34s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+/* Profile-card extras */
+
+.deck-photo-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(248, 246, 240, 0.28);
+}
+.deck-photo-rent { font-size: 19px; font-weight: 700; }
+.deck-photo-rent small { font-size: 11px; font-weight: 400; opacity: 0.8; }
+.deck-open { font-size: 11px; opacity: 0.85; }
+
+
+
+
+.deck-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 10px;
+  max-width: 380px;
+  margin: 22px auto 0;
+}
+.deck-actions > * { font-size: 12.5px; padding: 12px 10px; }
+
+@media (max-width: 460px) {
+  .deck-actions { grid-template-columns: 1fr 1fr; }
+  .deck-actions > *:last-child { grid-column: 1 / -1; }
+}
+
+/* No scale-down breakpoints: the front card stays centred and full size at every
+   width, and the page root clips whatever of the tail runs past the edge — which
+   reads as "the pack continues" rather than as something broken. */
+
+/* Queue footer + exhausted state */
+.deck-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 11.5px;
+  color: var(--sage-muted);
+}
+.deck-meta .deck-back { margin-bottom: 0; }
+.deck-back:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.deck-back:disabled:hover { color: var(--sage-deep); }
+
+
+
+/* Match score, top-right of a profile card */
+
+
+/* ── Browse map backdrop ────────────────────────────────── */
+.bg-map {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(54% 40% at 14% 10%, rgba(196, 168, 130, 0.13), transparent 70%),
+    radial-gradient(60% 44% at 88% 88%, rgba(107, 127, 107, 0.14), transparent 72%);
+}
+.bg-map svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Fade the plate out behind the fan so it never competes with a card face. */
+.bg-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(46% 40% at 50% 52%, var(--sage) 0%, rgba(232, 237, 230, 0.55) 45%, transparent 78%);
 }
