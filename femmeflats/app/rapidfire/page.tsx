@@ -73,8 +73,11 @@ export default function RapidfirePage() {
     }
   };
 
+  /* Functional form matters here: the country picker sets the dial code and
+     clears the number in the same tick, and a spread of the render's own
+     `details` would make the second write undo the first. */
   const setDetail = (k: keyof Details, v: string) =>
-    setSession({ ...session, details: { ...details, [k]: v } });
+    setSession((prev) => ({ ...prev, details: { ...prev.details, [k]: v } }));
 
   const finish = () => router.push("/browse");
 

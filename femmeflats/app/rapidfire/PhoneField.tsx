@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { COUNTRIES, findCountry } from "./countries";
+import Flag from "./Flag";
 
 /* Country picker welded to the number field rather than sitting beside it, so
    the dial code and the digits read as one value. */
@@ -49,7 +50,7 @@ export default function PhoneField({
         aria-haspopup="listbox"
         onClick={() => { setOpen((o) => !o); setQuery(""); }}
       >
-        <span className="rf-flag">{country.flag}</span>
+        <Flag iso={country.iso} />
         <span className="rf-dial">{country.dial}</span>
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
@@ -92,7 +93,7 @@ export default function PhoneField({
                   setOpen(false);
                 }}
               >
-                <span className="rf-flag">{c.flag}</span>
+                <Flag iso={c.iso} />
                 <span className="rf-phone-name">{c.name}</span>
                 <span className="rf-phone-code">{c.dial}</span>
               </button>
