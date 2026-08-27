@@ -75,7 +75,9 @@ export default function BrowsePage() {
         <div className="deck-actions">
           <button className="btn-ghost" onClick={() => setOpen(null)}>Back</button>
           <button className="btn-ghost">♡ Wishlist</button>
-          <Link href="/signup" className="btn-primary" style={{ textAlign: "center" }}>Send request →</Link>
+          <Link href="/signup" className="btn-primary" style={{ textAlign: "center" }}>
+            Message {p.name.split(" ")[0]} →
+          </Link>
         </div>
       </Shell>
     );
