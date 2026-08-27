@@ -994,38 +994,27 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* The price is what a card is scanned for, so it anchors the block instead of
-   sitting in the same weight as her locality. Playfair here matches how the
-   figure is set on the flat card, so the two read as the same number. */
 .gc-rent {
   display: flex;
   align-items: baseline;
   gap: 5px;
-  margin-top: 9px;
-  padding-top: 9px;
-  border-top: 1px solid rgba(168, 184, 168, 0.3);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 17.5px;
-  font-weight: 700;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--sage-dark);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .gc-rent i {
   font-style: normal;
-  font-family: 'Inter', sans-serif;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 400;
   color: var(--sage-muted);
   letter-spacing: 0;
-  margin: 0 -1px;
 }
 .gc-rent small {
-  margin-left: auto;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 400;
   color: var(--sage-muted);
-  letter-spacing: 0;
 }
 
 @media (max-width: 560px) {
@@ -1081,16 +1070,7 @@ body {
   white-space: nowrap;
   letter-spacing: -0.03em;
 }
-/* A hairline in the accent under the figure, so the card's one number reads as
-   the card's point rather than as its first row. */
-.sp-body .deck-rent::after {
-  content: "";
-  width: 34px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--sand);
-  margin-top: 3px;
-}
+
 .sp-body .deck-pills { gap: 8px; }
 .sp-body .deck-pills .preference-tag { font-size: 12px; padding: 8px 13px; }
 .sp-body .deck-limits { gap: 10px; }
@@ -1450,12 +1430,7 @@ body {
 .deck-pills .preference-tag { font-size: 12.5px; padding: 8px 14px; }
 
 .deck-rent { display: flex; align-items: baseline; gap: 8px; }
-.deck-rent {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
-  padding-bottom: 4px;
-}
+.deck-rent { flex-direction: column; align-items: flex-start; gap: 3px; }
 .deck-rent span { font-size: 42px; font-weight: 700; color: var(--sage-dark); letter-spacing: -0.02em; }
 .deck-rent span i {
   font-style: normal;
