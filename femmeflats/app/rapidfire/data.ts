@@ -44,6 +44,17 @@ export const INTENT: Question = {
   ],
 };
 
+/* Free text like the identity cards that follow it, so it sits with them
+   rather than in the middle of the tap-through run. */
+export const WORK: Question = {
+    key: "work",
+    q: "How do your weekdays run?",
+    sub: "In your own words. Shift timings, days in office, whatever shapes your week.",
+    kind: "text",
+    text: { placeholder: "10am to 7pm, three days in office" },
+    options: [],
+  };
+
 export const QUESTIONS: Question[] = [
   {
     key: "sleep",
@@ -53,14 +64,6 @@ export const QUESTIONS: Question[] = [
       { v: "night", label: "Night owl", hint: "My best hours are late", tag: "Night owl", limit: "Late nights are fine here" },
       { v: "flex", label: "Depends on the day", tag: "Flexible hours" },
     ],
-  },
-  {
-    key: "work",
-    q: "How do your weekdays run?",
-    sub: "In your own words — shift timings, days in office, whatever shapes your week.",
-    kind: "text",
-    text: { placeholder: "10am to 7pm, three days in office" },
-    options: [],
   },
   {
     key: "diet",
@@ -158,7 +161,7 @@ export const QUESTIONS: Question[] = [
   {
     key: "budget",
     q: "Monthly budget, per person?",
-    sub: "Rent and basics. Used only to match you — it never appears on your profile.",
+    sub: "Rent and basics. Used only to match you, and it never appears on your profile.",
     kind: "range",
     range: {
       min: 5000,
