@@ -435,9 +435,9 @@ body {
 .rf-phone-country:hover { background: rgba(107, 127, 107, 0.06); }
 .rf-phone-country svg { opacity: 0.65; }
 
-/* Regional-indicator pairs, so this falls back to letters on platforms with no
-   flag font (Windows Chrome). The dial code beside it carries the meaning. */
-.rf-flag { font-size: 17px; line-height: 1; }
+/* Corners clipped in CSS so each flag needs no clipPath of its own, which
+   would collide when the same country shows in both the button and the list. */
+.rf-flag { display: block; flex-shrink: 0; border-radius: 2.5px; }
 .rf-dial { color: var(--sage-dark); font-variant-numeric: tabular-nums; }
 
 .rf-phone-number {
