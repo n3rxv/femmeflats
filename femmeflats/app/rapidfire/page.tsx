@@ -92,7 +92,6 @@ export default function RapidfirePage() {
   return (
     <div style={{
       minHeight: "100dvh",
-      background: "var(--sage)",
       display: "flex",
       justifyContent: "center",
       padding: "72px 24px 40px",
@@ -118,9 +117,7 @@ export default function RapidfirePage() {
         style={{
           /* margin:auto rather than align-items:center — a tall card (someone with
              opinions on everything) stays fully scrollable instead of clipping its top. */
-          position: "relative",
-        zIndex: 1,
-        margin: "auto",
+          margin: "auto",
           padding: "30px 30px 26px",
           width: "100%",
           maxWidth: "400px",

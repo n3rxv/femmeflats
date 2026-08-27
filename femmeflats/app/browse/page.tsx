@@ -135,7 +135,7 @@ export default function BrowsePage() {
 
 function Shell({ children, saved }: { children: React.ReactNode; saved: number }) {
   return (
-    <div style={{ minHeight: "100dvh", background: "var(--sage)", overflowX: "clip" }}>
+    <div style={{ minHeight: "100dvh" }}>
       <MapBackdrop />
       <header className="gp-nav">
         <Link href="/" style={{ textDecoration: "none" }}>

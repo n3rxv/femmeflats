@@ -9,7 +9,6 @@ export default function SignupPage() {
   return (
     <div style={{
       minHeight: "100dvh",
-      background: "var(--sage)",
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -37,8 +36,6 @@ export default function SignupPage() {
       </Link>
 
       <div style={{
-        position: "relative",
-        zIndex: 1,
         background: "var(--ivory)",
         borderRadius: "24px",
         padding: "40px 32px",
