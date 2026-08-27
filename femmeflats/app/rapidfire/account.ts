@@ -1,6 +1,8 @@
 /* Stand-in for the Google OAuth profile. Replace with the real session once
    auth is wired: `given_name`, `family_name` and `email` come straight off the
    ID token. Google has no middle-name claim, so that field always starts empty. */
+import { findCountry } from "./countries";
+
 export const ACCOUNT = {
   firstName: "Ananya",
   lastName: "Sharma",
@@ -12,6 +14,8 @@ export type Details = {
   middle: string;
   last: string;
   dob: string;
+  /* ISO code of the dialling country, kept apart from the digits. */
+  phoneIso: string;
   phone: string;
 };
 
@@ -20,6 +24,7 @@ export const EMPTY_DETAILS: Details = {
   middle: "",
   last: ACCOUNT.lastName,
   dob: "",
+  phoneIso: "IN",
   phone: "",
 };
 
@@ -50,8 +55,14 @@ export function detailValid(card: DetailCard, d: Details): boolean {
       const age = ageFrom(d.dob);
       return age !== null && age >= MIN_AGE && age < 120;
     }
-    case "phone":
-      return /^[6-9]\d{9}$/.test(d.phone);
+    case "phone": {
+      const digits = d.phone.replace(/\D/g, "");
+      const c = findCountry(d.phoneIso);
+      /* Indian mobiles are a known series; elsewhere only the length is
+         worth asserting without a full numbering-plan library. */
+      if (c.iso === "IN") return /^[6-9]\d{9}$/.test(digits);
+      return digits.length === c.len;
+    }
     case "email":
       return true; // comes from the account, nothing to fill in
   }

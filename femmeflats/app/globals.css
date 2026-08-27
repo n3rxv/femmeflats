@@ -401,17 +401,105 @@ body {
 .rf-input:hover { border-color: rgba(107, 127, 107, 0.6); }
 .rf-input:focus { border-color: var(--sage-deep); background: rgba(107, 127, 107, 0.04); }
 
-/* +91 sits outside the field, so the number itself stays the editable part. */
-.rf-input-row { display: flex; align-items: center; gap: 9px; }
-.rf-prefix {
-  flex-shrink: 0;
-  padding: 13px 15px;
+/* Country picker welded to the number field, so code and digits read as one. */
+.rf-phone {
+  position: relative;
+  display: flex;
+  align-items: stretch;
   border: 1.5px solid rgba(168, 184, 168, 0.45);
   border-radius: 100px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rf-phone:focus-within {
+  border-color: var(--sage-deep);
+  background: rgba(107, 127, 107, 0.04);
+}
+
+.rf-phone-country {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 12px 12px 12px 17px;
+  border: none;
+  border-right: 1px solid rgba(168, 184, 168, 0.4);
+  background: transparent;
+  color: var(--sage-muted);
+  font-family: 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: var(--sage-muted);
+  cursor: pointer;
+  border-radius: 100px 0 0 100px;
+  transition: background 0.15s;
 }
+.rf-phone-country:hover { background: rgba(107, 127, 107, 0.06); }
+.rf-phone-country svg { opacity: 0.65; }
+
+/* Regional-indicator pairs, so this falls back to letters on platforms with no
+   flag font (Windows Chrome). The dial code beside it carries the meaning. */
+.rf-flag { font-size: 17px; line-height: 1; }
+.rf-dial { color: var(--sage-dark); font-variant-numeric: tabular-nums; }
+
+.rf-phone-number {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sage-dark);
+  letter-spacing: 0.02em;
+}
+.rf-phone-number::placeholder { color: var(--sage-mid); font-weight: 400; letter-spacing: 0; }
+
+.rf-phone-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--ivory);
+  border: 1px solid rgba(168, 184, 168, 0.42);
+  border-radius: 16px;
+  box-shadow: 0 18px 46px rgba(45, 58, 45, 0.18);
+  overflow: hidden;
+}
+.rf-phone-search {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(168, 184, 168, 0.32);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--sage-dark);
+}
+.rf-phone-search::placeholder { color: var(--sage-mid); }
+
+.rf-phone-list { max-height: 216px; overflow-y: auto; }
+.rf-phone-list button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--sage-dark);
+  cursor: pointer;
+  text-align: left;
+}
+.rf-phone-list button:hover { background: rgba(107, 127, 107, 0.08); }
+.rf-phone-list button[data-on="true"] { background: rgba(196, 168, 130, 0.16); }
+.rf-phone-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rf-phone-code { color: var(--sage-muted); font-variant-numeric: tabular-nums; }
+.rf-phone-empty { padding: 16px; font-size: 12.5px; color: var(--sage-muted); }
 
 .rf-readonly {
   display: flex;
