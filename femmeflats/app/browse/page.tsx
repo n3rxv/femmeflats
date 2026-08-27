@@ -14,18 +14,11 @@ const SORTS = [
   { key: "match", label: "Best match", fn: (a: Profile, b: Profile) => b.match - a.match },
   { key: "rent-low", label: "Rent: low first", fn: (a: Profile, b: Profile) => a.budgetLow - b.budgetLow },
   { key: "rent-high", label: "Rent: high first", fn: (a: Profile, b: Profile) => b.budgetHigh - a.budgetHigh },
-  { key: "active", label: "Recently active", fn: (a: Profile, b: Profile) => recency(a) - recency(b) },
+  { key: "active", label: "Recently active", fn: (a: Profile, b: Profile) => a.lastSeenDays - b.lastSeenDays },
 ] as const;
 
 /* Sort on the ceiling one way and the floor the other, so each order answers
    the question it's actually asked. */
-const recency = (p: Profile) => {
-  const s = p.activeStatus;
-  if (s.includes("today")) return 0;
-  if (s.includes("yesterday")) return 1;
-  return Number(s.match(/\d+/)?.[0] ?? 99);
-};
-
 export default function BrowsePage() {
   const [sort, setSort] = useState<(typeof SORTS)[number]["key"]>("match");
   const [open, setOpen] = useState<number | null>(null);

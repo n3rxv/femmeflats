@@ -1,4 +1,4 @@
-import { CITY, rentRange, type Profile } from "./profiles";
+import { CITY, rentLow, rentHigh, type Profile } from "./profiles";
 
 export const INFO_LABELS = ["01 · Photo", "02 · How she lives", "03 · The flat", "04 · About her", "05 · Won't budge on"];
 
@@ -54,10 +54,7 @@ export function IdentityCard({ p }: { p: Profile }) {
         <span className="deck-eyebrow">01<i>/05</i></span>
         <h2 className="font-display sp-id-name">{p.name}<em>{p.age}</em></h2>
         <div className="sp-id-place"><Pin /> {p.locality}, {CITY}</div>
-        <span className="sp-id-active" data-live={p.activeStatus.includes("today")}>
-          <i style={{ background: p.activeDot, boxShadow: `0 0 0 3px ${p.activeDot}26` }} />
-          {p.activeStatus}
-        </span>
+        <span className="sp-id-active">Last seen {p.lastSeen}</span>
       </div>
 
       <p className="font-display sp-id-quote">&ldquo;{p.bio}&rdquo;</p>
@@ -98,10 +95,7 @@ export function InfoCard({ index, p }: { index: number; p: Profile }) {
                   <Pin /> {p.locality}
                 </div>
               </div>
-              <span className="deck-active">
-                <i style={{ background: p.activeDot }} />
-                {p.activeStatus.replace("Active ", "")}
-              </span>
+              <span className="deck-active">Last seen {p.lastSeen}</span>
             </div>
           </div>
         </div>
@@ -120,7 +114,7 @@ export function InfoCard({ index, p }: { index: number; p: Profile }) {
       return (
         <Face n={3} title="The flat">
           <div className="deck-rent">
-            <span className="font-display">{rentRange(p)}</span>
+            <span className="font-display">{rentLow(p)}<i>to</i>{rentHigh(p)}</span>
             <small>per month, per person</small>
           </div>
           <Rows rows={[["Area", `${p.locality}, ${CITY}`], ["Setup", p.lookingFor], ["Move-in", p.moveIn]]} />

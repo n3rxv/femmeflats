@@ -18,10 +18,7 @@ export default function GridCard({ p, onOpen }: { p: Profile; onOpen: () => void
             </svg>
           </span>
         )}
-        <span className="gc-active" data-dot={p.activeDot}>
-          <i style={{ background: p.activeDot }} />
-          {p.activeStatus.replace("Active ", "")}
-        </span>
+        <span className="gc-active">Last seen {p.lastSeen}</span>
       </div>
 
       <div className="gc-meta">
