@@ -219,12 +219,16 @@ export default function RapidfirePage() {
             )}
 
             <div style={{ display: "flex", flexDirection: "column", gap: "13px", alignItems: "center" }}>
-              <button className="btn-primary" style={ctaStyle} onClick={() => goNext()}>
-                {dealbreakers.length > 0 ? "Lock these in" : "Skip for now"}
+              <button
+                className="btn-primary"
+                style={ctaStyle}
+                /* Nothing to choose from means there's nothing to gate on. */
+                disabled={limits.length > 0 && dealbreakers.length === 0}
+                onClick={() => goNext()}
+              >
+                Lock these in
               </button>
-              <span style={{ fontSize: "11px", color: "var(--sage-muted)" }}>
-                You can change any of this later.
-              </span>
+              <button className="rf-skip" onClick={() => goNext()}>Skip this one</button>
             </div>
           </>
         ) : (
@@ -244,7 +248,14 @@ export default function RapidfirePage() {
                   onChange={(e) => setSession({ ...session, answers: { ...answers, [card.key]: e.target.value } })}
                   onKeyDown={(e) => { if (e.key === "Enter") goNext(); }}
                 />
-                <button className="btn-primary" style={ctaStyle} onClick={() => goNext()}>Continue</button>
+                <button
+                  className="btn-primary"
+                  style={ctaStyle}
+                  disabled={!((answers[card.key] as string) ?? "").trim()}
+                  onClick={() => goNext()}
+                >
+                  Continue
+                </button>
               </>
             ) : card.kind === "range" && card.range ? (
               <>
@@ -258,6 +269,7 @@ export default function RapidfirePage() {
                 <button
                   className="btn-primary"
                   style={ctaStyle}
+                  disabled={!answers[card.key]}
                   onClick={() => {
                     const [lo, hi] = budget(card, answers);
                     goNext({ ...session, answers: { ...answers, [card.key]: `${lo}-${hi}` } });
@@ -284,7 +296,12 @@ export default function RapidfirePage() {
                     );
                   })}
                 </div>
-                <button className="btn-primary" style={ctaStyle} onClick={() => goNext()}>
+                <button
+                  className="btn-primary"
+                  style={ctaStyle}
+                  disabled={(((answers[card.key] as string[]) ?? []).length === 0)}
+                  onClick={() => goNext()}
+                >
                   Continue
                 </button>
               </>
