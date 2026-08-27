@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import GridCard from "./GridCard";
-import { InfoCard, INFO_LABELS } from "./cards";
+import { IdentityCard, InfoCard, INFO_LABELS } from "./cards";
 import { CITY, PROFILES, type Profile } from "./profiles";
 import MapBackdrop from "../components/MapBackdrop";
 
@@ -54,14 +54,20 @@ export default function BrowsePage() {
 
         {/* Nothing is stacked, so nothing needs fading, blurring or swiping —
             the whole profile is readable in one pass. */}
-        <div className="sp-grid fan-enter" key={`spread-${p.id}`}>
-          {INFO_LABELS.map((label, i) => (
-            <article key={label} className="sp-card">
-              <div className="sp-body">
-                <InfoCard index={i} p={p} />
-              </div>
-            </article>
-          ))}
+        <div className="fan-enter" key={`spread-${p.id}`}>
+          <article className="sp-card sp-card-id">
+            <IdentityCard p={p} />
+          </article>
+
+          <div className="sp-grid">
+            {INFO_LABELS.slice(1).map((label, i) => (
+              <article key={label} className="sp-card">
+                <div className="sp-body">
+                  <InfoCard index={i + 1} p={p} />
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         <div className="deck-actions">

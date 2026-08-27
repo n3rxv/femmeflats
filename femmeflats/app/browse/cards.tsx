@@ -48,13 +48,13 @@ export function ProfileCard({ p }: { p: Profile }) {
 
 /* Match as a dial rather than a number in a box — readable at a glance
    even on the shrunken cards further back in the rack. */
-function MatchRing({ value }: { value: number }) {
+function MatchRing({ value, dark }: { value: number; dark?: boolean }) {
   const r = 17;
   const c = 2 * Math.PI * r;
   return (
-    <span className="deck-ring">
+    <span className="deck-ring" data-dark={dark ?? false}>
       <svg width="42" height="42" viewBox="0 0 42 42">
-        <circle cx="21" cy="21" r={r} stroke="rgba(248,246,240,0.3)" strokeWidth="2.5" fill="none" />
+        <circle cx="21" cy="21" r={r} stroke={dark ? "rgba(107,127,107,0.24)" : "rgba(248,246,240,0.3)"} strokeWidth="2.5" fill="none" />
         <circle
           cx="21" cy="21" r={r}
           stroke="var(--sand)" strokeWidth="2.5" fill="none" strokeLinecap="round"
@@ -89,6 +89,31 @@ function Arrow() {
     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
     </svg>
+  );
+}
+
+/* Card 01 as a strip rather than a portrait: a round avatar the size of a
+   profile picture, with her name and status read across instead of down. */
+export function IdentityCard({ p }: { p: Profile }) {
+  return (
+    <div className="sp-id">
+      <div className="sp-avatar">
+        {/* eslint-disable-next-line @next/next/no-img-element -- remote mock avatars, and images.unoptimized is on, so next/image buys nothing here */}
+        <img src={p.photo} alt="" />
+      </div>
+
+      <div className="sp-id-main">
+        <span className="deck-eyebrow">01<i>/05</i></span>
+        <h2 className="font-display sp-id-name">{p.name}<em>{p.age}</em></h2>
+        <div className="sp-id-place"><Pin /> {p.locality}, {CITY}</div>
+        <div className="sp-id-active"><i style={{ background: p.activeDot }} />{p.activeStatus}</div>
+      </div>
+
+      <div className="sp-id-side">
+        <MatchRing value={p.match} dark />
+        {p.verified && <span className="sp-id-verified"><Check /> Verified</span>}
+      </div>
+    </div>
   );
 }
 

@@ -487,6 +487,10 @@ body {
   margin: 0 auto;
   padding: 40px 30px 90px;
 }
+/* Opened profile is a fit-the-screen layout, so it runs tighter. */
+.gp:has(.sp-grid) { padding: 22px 30px 30px; }
+.gp:has(.sp-grid) .deck-head { margin-bottom: 18px; }
+.gp:has(.sp-grid) .deck-actions { margin-top: 18px; }
 .gp-head { margin-bottom: 44px; }
 .gp-head h1 {
   font-size: 32px;
@@ -673,19 +677,10 @@ body {
   .gc { transition: none; }
 }
 
-/* ── Opened profile: five cards, all open ─────────────── */
-/* Five is an awkward number in an even grid — the fifth card orphans onto its
-   own row. So the photo isn't one of the five: it runs tall down the left and
-   the four text cards sit beside it two-up, which fills the block exactly and
-   gives the portrait back the presence it loses at column width. */
-.sp-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  gap: 16px;
-  align-items: stretch;
-}
-.sp-card:first-child { grid-row: 1 / span 2; }
-
+/* ── Opened profile: identity strip + four cards ──────── */
+/* Five cards in an even grid always orphan one. Card 01 becomes a wide strip
+   instead, which leaves four to sit in a single row — and the whole profile
+   then fits one screen without scrolling. */
 .sp-card {
   display: flex;
   background: linear-gradient(178deg, #FCFBF7 0%, var(--ivory) 42%);
@@ -694,27 +689,120 @@ body {
   padding: 6px;
   box-shadow: 0 1px 2px rgba(45, 58, 45, 0.04), 0 14px 40px rgba(45, 58, 45, 0.1);
 }
-/* Heights follow the content rather than a fixed 460px, so the shorter cards
-   stop carrying a block of dead space under them. */
+.sp-card-id { margin-bottom: 16px; }
+
 .sp-body {
   position: relative;
   flex: 1;
-  min-height: 232px;
+  /* Scales with the viewport so four cards plus the strip always clear the
+     fold, rather than a fixed height that overflows on a short screen. */
+  height: clamp(292px, 44vh, 424px);
   border-radius: 17px;
   overflow: hidden;
   background: var(--ivory);
 }
-.sp-card:first-child .sp-body { min-height: 420px; }
 
-@media (max-width: 1000px) {
-  .sp-grid { grid-template-columns: 1fr 1fr; }
-  /* Too narrow to run tall — the portrait goes full width across the top. */
-  .sp-card:first-child { grid-row: auto; grid-column: 1 / -1; }
-  .sp-card:first-child .sp-body { min-height: 0; height: 320px; }
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
-@media (max-width: 600px) {
+/* ── The identity strip ───────────────────────────────── */
+.sp-id {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 22px;
+  border-radius: 17px;
+  background: var(--ivory);
+}
+.sp-avatar {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(196, 168, 130, 0.6);
+  background: var(--sage);
+}
+.sp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.82) contrast(1.04);
+}
+
+.sp-id-main { flex: 1; min-width: 0; }
+.sp-id-name {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--sage-dark);
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+  margin-top: 7px;
+}
+.sp-id-name em {
+  font-style: normal;
+  font-size: 0.58em;
+  font-weight: 400;
+  color: var(--sage-muted);
+  margin-left: 9px;
+}
+.sp-id-place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sand-dark);
+}
+.sp-id-active {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--sage-muted);
+}
+.sp-id-active i { width: 6px; height: 6px; border-radius: 50%; }
+
+.sp-id-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.sp-id-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(107, 127, 107, 0.1);
+  color: var(--sage-deep);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 1040px) {
+  .sp-grid { grid-template-columns: 1fr 1fr; }
+  .sp-body { height: auto; min-height: 250px; }
+}
+
+@media (max-width: 620px) {
   .sp-grid { grid-template-columns: 1fr; }
+  .sp-id { flex-wrap: wrap; gap: 16px; }
+  .sp-avatar { width: 76px; height: 76px; }
+  .sp-id-side { width: 100%; justify-content: flex-start; }
 }
 
 /* Photo card ─────────────────────────────────────────── */
@@ -769,6 +857,7 @@ body {
   color: var(--ivory);
   letter-spacing: -0.02em;
 }
+.deck-ring[data-dark="true"] b { color: var(--sage-dark); }
 
 .deck-verified-pill {
   display: inline-flex;
