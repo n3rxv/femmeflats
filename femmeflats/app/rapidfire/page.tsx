@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import MapBackdrop from "../components/MapBackdrop";
 import BudgetCard from "./BudgetCard";
+import DobField from "./DobField";
 import { INTENT, QUESTIONS, WORK, TAG_PRIORITY, MAX_DEALBREAKERS, type Question } from "./data";
 import {
   ACCOUNT, DETAIL_CARDS, EMPTY_DETAILS, MIN_AGE,
@@ -369,11 +370,7 @@ function DetailFace({
 
         {card === "dob" && (
           <Field label="Date of birth" required>
-            <input
-              className="rf-input" type="date" value={details.dob}
-              max={new Date().toISOString().slice(0, 10)}
-              onChange={(e) => onChange("dob", e.target.value)}
-            />
+            <DobField value={details.dob} onChange={(iso) => onChange("dob", iso)} />
             {age !== null && (
               <span className="rf-age" data-bad={age < MIN_AGE}>
                 {age < MIN_AGE
