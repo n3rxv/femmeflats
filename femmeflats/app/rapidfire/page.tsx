@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import MapBackdrop from "../components/MapBackdrop";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 import BudgetCard from "./BudgetCard";
 import DobField from "./DobField";
 import PhoneField from "./PhoneField";
@@ -105,13 +107,10 @@ export default function RapidfirePage() {
   const atCap = dealbreakers.length >= MAX_DEALBREAKERS;
 
   return (
-    <div style={{
-      minHeight: "100dvh",
-      display: "flex",
-      justifyContent: "center",
-      padding: "72px 24px 40px",
-    }}>
+    <div className="page-shell">
       <MapBackdrop />
+      <Nav />
+      <main style={{ display: "flex", justifyContent: "center", padding: "40px 24px" }}>
 
       {step > 0 ? (
         <button onClick={goBack} aria-label="Previous question" style={backStyle}>
@@ -331,6 +330,8 @@ export default function RapidfirePage() {
           </>
         )}
       </div>
+      </main>
+      <Footer />
     </div>
   );
 }
@@ -489,7 +490,7 @@ const ctaStyle: React.CSSProperties = {
 
 const backStyle: React.CSSProperties = {
   position: "fixed",
-  top: "24px",
+  top: "calc(var(--nav-h) + 18px)",
   left: "24px",
   display: "flex",
   alignItems: "center",

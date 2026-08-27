@@ -1,5 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
+import Nav from "./components/Nav";
+import Footer from "./components/Footer";
 import Link from "next/link";
 
 type Profile = {
@@ -35,7 +37,6 @@ const flats: Flat[] = [
     tags: ["Meals", "Laundry"], available: "Now", source: "PG" },
 ];
 
-const navLinks = ["Discover", "How it works", "Flats", "About us"];
 const locationChips = ["Mumbai", "Delhi", "Bengaluru", "Pune"];
 
 function FloatingCard({ photo, name, age, location, preferences, delay, style }: {
@@ -111,7 +112,6 @@ const IconBlock = (
   </svg>
 );
 
-const FOOTER_LINKS = ["Safety", "Contact us", "Privacy Policy", "Terms"];
 
 const STEPS = [
   { label: "Answer", line: "Twelve questions", icon: IconQuiz, lift: 0 },
@@ -357,7 +357,6 @@ function ProfileDeck() {
 
 export default function Home() {
   const [searchValue, setSearchValue] = useState("");
-  const [activeNav, setActiveNav] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
@@ -383,27 +382,7 @@ export default function Home() {
         .chip-btn:hover { background: var(--sage); border-color: var(--sage-deep); color: var(--sage-dark); }
       `}</style>
 
-      {/* ── FIXED NAV ── */}
-      <nav style={{
-          display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "18px 32px", borderBottom: "1px solid rgba(168,184,168,0.25)",
-          background: "rgba(232,237,230,0.88)", backdropFilter: "blur(10px)",
-          position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-          height: "var(--nav-h)", boxSizing: "border-box",
-        }}>
-          <span className="font-display" style={{ fontSize: "20px", fontWeight: 700, color: "var(--sage-dark)", letterSpacing: "-0.3px" }}>FemmeFlats</span>
-          <div style={{ display: "flex", gap: "28px", alignItems: "center" }}>
-            {navLinks.map((link) => (
-              <span key={link} className="nav-link" style={{ position: "relative" }} onClick={() => setActiveNav(link)}>
-                {link}{activeNav === link && <span className="nav-pill" />}
-              </span>
-            ))}
-          </div>
-          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            <Link href="/login" className="btn-ghost">Log in</Link>
-            <Link href="/signup" className="btn-primary">Join free</Link>
-          </div>
-        </nav>
+      <Nav />
 
       {/* ── SECTION 1: HERO ── */}
       <section className="snap-section" style={{ background: "var(--sage)", display: "flex", flexDirection: "column" }}>
@@ -692,26 +671,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ── FOOTER ── */}
-        <footer style={{
-          flexShrink: 0, background: "var(--sage)",
-          borderTop: "1px solid rgba(168,184,168,0.32)",
-          padding: "15px clamp(24px, 4vw, 64px)",
-          display: "flex", alignItems: "center", justifyContent: "space-between",
-          gap: "20px", flexWrap: "wrap",
-        }}>
-          <div style={{ display: "flex", alignItems: "baseline", gap: "13px" }}>
-            <span className="font-display" style={{ fontSize: "15px", fontWeight: 700, color: "var(--sage-dark)", letterSpacing: "-0.2px" }}>
-              FemmeFlats
-            </span>
-            <span style={{ fontSize: "11.5px", color: "var(--sage-mid)" }}>© 2026</span>
-          </div>
-          <nav style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
-            {FOOTER_LINKS.map((l) => (
-              <a key={l} href="#" className="footer-link" style={{ fontSize: "12.5px" }}>{l}</a>
-            ))}
-          </nav>
-        </footer>
+        <Footer />
       </section>
     </main>
   );
