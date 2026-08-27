@@ -5,6 +5,7 @@ import Link from "next/link";
 import MapBackdrop from "../components/MapBackdrop";
 import BudgetCard from "./BudgetCard";
 import DobField from "./DobField";
+import PhoneField from "./PhoneField";
 import { INTENT, QUESTIONS, WORK, TAG_PRIORITY, MAX_DEALBREAKERS, type Question } from "./data";
 import {
   ACCOUNT, DETAIL_CARDS, EMPTY_DETAILS, MIN_AGE,
@@ -383,14 +384,12 @@ function DetailFace({
 
         {card === "phone" && (
           <Field label="Mobile number" required>
-            <div className="rf-input-row">
-              <span className="rf-prefix">+91</span>
-              <input
-                className="rf-input" type="tel" inputMode="numeric" value={details.phone}
-                placeholder="98765 43210" maxLength={10} autoComplete="tel-national"
-                onChange={(e) => onChange("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
-              />
-            </div>
+            <PhoneField
+              iso={details.phoneIso}
+              number={details.phone}
+              onIso={(v) => onChange("phoneIso", v)}
+              onNumber={(v) => onChange("phone", v)}
+            />
           </Field>
         )}
 
