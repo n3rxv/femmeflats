@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import MapBackdrop from "../components/MapBackdrop";
-import { INTENT, QUESTIONS, TAG_PRIORITY, MAX_DEALBREAKERS, type Question } from "./data";
+import { INTENT, QUESTIONS, WORK, TAG_PRIORITY, MAX_DEALBREAKERS, type Question } from "./data";
 import {
   ACCOUNT, DETAIL_CARDS, EMPTY_DETAILS, MIN_AGE,
   ageFrom, detailValid, type Details,
@@ -13,7 +13,10 @@ import {
    identity cards — one continuous run so the progress bar means something. */
 const CARDS: Question[] = [INTENT, ...QUESTIONS];
 const DEALBREAKER_STEP = CARDS.length;
-const DETAIL_STEP = DEALBREAKER_STEP + 1;
+/* Working hours is free text, so it sits with the typing cards rather than
+   in the middle of the tap-through run. */
+const WORK_STEP = DEALBREAKER_STEP + 1;
+const DETAIL_STEP = WORK_STEP + 1;
 const TOTAL = DETAIL_STEP + DETAIL_CARDS.length;
 
 type Answers = Record<string, string | string[]>;
@@ -73,7 +76,7 @@ export default function RapidfirePage() {
   const finish = () => router.push("/browse");
 
   const progress = ((step + 1) / TOTAL) * 100;
-  const card = CARDS[step];
+  const card = step === WORK_STEP ? WORK : CARDS[step];
   const onDealbreakers = step === DEALBREAKER_STEP;
   const detailCard = step >= DETAIL_STEP ? DETAIL_CARDS[step - DETAIL_STEP] : null;
   const age = ageFrom(details.dob);
