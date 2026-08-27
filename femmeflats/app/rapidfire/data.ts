@@ -163,7 +163,7 @@ export const QUESTIONS: Question[] = [
   {
     key: "budget",
     q: "Monthly budget, per person?",
-    sub: "The range you can work with. Used only to match you, and it never appears on your profile.",
+    sub: "The range you can work with. It shows on your profile, so people can tell straight away whether you are in the same bracket.",
     kind: "range",
     range: {
       min: 5000,
