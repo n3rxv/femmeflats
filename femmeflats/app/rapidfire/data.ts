@@ -17,16 +17,18 @@ export type Question = {
   /* Free text: no fixed options, so no tag or limit can be derived — the
      answer is whatever she writes. */
   text?: { placeholder: string };
-  /* A slider instead of brackets, with its own tag and limit derived from
-     the number rather than looked up in a list. */
+  /* Two sliders instead of brackets, so the answer is a range rather than a
+     single figure. Tag and limit are derived from the pair. */
   range?: {
     min: number;
     max: number;
     step: number;
-    init: number;
+    initLow: number;
+    initHigh: number;
     format: (n: number) => string;
-    tag: (n: number) => string;
-    limit: (n: number) => string;
+    tag: (lo: number, hi: number) => string;
+    /* The ceiling is what actually rules people out, so the limit uses it. */
+    limit: (lo: number, hi: number) => string;
   };
 };
 
@@ -161,16 +163,17 @@ export const QUESTIONS: Question[] = [
   {
     key: "budget",
     q: "Monthly budget, per person?",
-    sub: "Rent and basics. Used only to match you, and it never appears on your profile.",
+    sub: "The range you can work with. Used only to match you, and it never appears on your profile.",
     kind: "range",
     range: {
       min: 5000,
       max: 50000,
       step: 500,
-      init: 15000,
+      initLow: 10000,
+      initHigh: 20000,
       format: rupees,
-      tag: (n) => rupees(n),
-      limit: (n) => `Rent stays under ${rupees(n)}`,
+      tag: (lo, hi) => `${rupees(lo)} to ${rupees(hi)}`,
+      limit: (lo, hi) => `Rent stays under ${rupees(hi)}`,
     },
     options: [],
   },

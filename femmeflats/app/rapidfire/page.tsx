@@ -70,6 +70,14 @@ export default function RapidfirePage() {
     }
   };
 
+  /* Dragging one handle past the other carries it along, which is friendlier
+     than refusing to move. */
+  const setBudget = (card: Question, n: number, which: "low" | "high") => {
+    const [lo, hi] = budget(card, answers);
+    const next: [number, number] = which === "low" ? [n, Math.max(n, hi)] : [Math.min(n, lo), n];
+    setSession({ ...session, answers: { ...answers, [card.key]: `${next[0]}-${next[1]}` } });
+  };
+
   const setDetail = (k: keyof Details, v: string) =>
     setSession({ ...session, details: { ...details, [k]: v } });
 
@@ -88,7 +96,9 @@ export default function RapidfirePage() {
     if (q.kind === "multi" || q.kind === "text") return [];
     if (q.kind === "range") {
       const v = answers[q.key];
-      return v && q.range ? [{ key: q.key, text: q.range.limit(Number(v)) }] : [];
+      if (!v || !q.range) return [];
+      const [lo, hi] = budget(q, answers);
+      return [{ key: q.key, text: q.range.limit(lo, hi) }];
     }
     const picked = q.options.find((o) => o.v === answers[q.key]);
     return picked?.limit ? [{ key: q.key, text: picked.limit }] : [];
@@ -241,15 +251,32 @@ export default function RapidfirePage() {
             ) : card.kind === "range" && card.range ? (
               <>
                 <div className="rf-range">
-                  <output className="font-display">{card.range.format(rangeValue(card, answers))}</output>
-                  <input
-                    type="range"
-                    min={card.range.min}
-                    max={card.range.max}
-                    step={card.range.step}
-                    value={rangeValue(card, answers)}
-                    onChange={(e) => setSession({ ...session, answers: { ...answers, [card.key]: e.target.value } })}
-                  />
+                  <output className="font-display">
+                    {card.range.format(budget(card, answers)[0])}
+                    <i>to</i>
+                    {card.range.format(budget(card, answers)[1])}
+                  </output>
+
+                  <label className="rf-range-row">
+                    <span>Minimum</span>
+                    <input
+                      type="range"
+                      min={card.range.min} max={card.range.max} step={card.range.step}
+                      value={budget(card, answers)[0]}
+                      onChange={(e) => setBudget(card, Number(e.target.value), "low")}
+                    />
+                  </label>
+
+                  <label className="rf-range-row">
+                    <span>Maximum</span>
+                    <input
+                      type="range"
+                      min={card.range.min} max={card.range.max} step={card.range.step}
+                      value={budget(card, answers)[1]}
+                      onChange={(e) => setBudget(card, Number(e.target.value), "high")}
+                    />
+                  </label>
+
                   <div className="rf-range-ends">
                     <span>{card.range.format(card.range.min)}</span>
                     <span>{card.range.format(card.range.max)}+</span>
@@ -258,7 +285,10 @@ export default function RapidfirePage() {
                 <button
                   className="btn-primary"
                   style={ctaStyle}
-                  onClick={() => goNext({ ...session, answers: { ...answers, [card.key]: String(rangeValue(card, answers)) } })}
+                  onClick={() => {
+                    const [lo, hi] = budget(card, answers);
+                    goNext({ ...session, answers: { ...answers, [card.key]: `${lo}-${hi}` } });
+                  }}
                 >
                   Continue
                 </button>
@@ -443,10 +473,14 @@ function Field({
 }
 
 /* Untouched sliders still need a position, so fall back to the card's own
-   starting point rather than to zero. */
-function rangeValue(card: Question, answers: Record<string, string | string[]>) {
+   starting pair rather than to zero. */
+function budget(card: Question, answers: Record<string, string | string[]>): [number, number] {
   const v = answers[card.key];
-  return v ? Number(v) : (card.range?.init ?? 0);
+  if (typeof v === "string" && v.includes("-")) {
+    const [lo, hi] = v.split("-").map(Number);
+    if (Number.isFinite(lo) && Number.isFinite(hi)) return [lo, hi];
+  }
+  return [card.range?.initLow ?? 0, card.range?.initHigh ?? 0];
 }
 
 const headingStyle: React.CSSProperties = {

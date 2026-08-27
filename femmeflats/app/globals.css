@@ -446,15 +446,35 @@ body {
 .btn-primary:disabled:hover { background: var(--sage-deep); }
 
 /* Budget slider */
-.rf-range { display: flex; flex-direction: column; gap: 12px; }
+.rf-range { display: flex; flex-direction: column; gap: 14px; }
 .rf-range output {
-  font-size: 34px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 27px;
   font-weight: 700;
   color: var(--sage-dark);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
-.rf-range input[type="range"] {
+.rf-range output i {
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sage-muted);
+}
+
+.rf-range-row { display: flex; flex-direction: column; gap: 7px; }
+.rf-range-row > span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-muted);
+}
+.rf-range-row input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -464,7 +484,7 @@ body {
   outline: none;
   cursor: pointer;
 }
-.rf-range input[type="range"]::-webkit-slider-thumb {
+.rf-range-row input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 22px;
@@ -475,8 +495,8 @@ body {
   box-shadow: 0 2px 8px rgba(45, 58, 45, 0.28);
   cursor: grab;
 }
-.rf-range input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; }
-.rf-range input[type="range"]::-moz-range-thumb {
+.rf-range-row input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; }
+.rf-range-row input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -486,12 +506,13 @@ body {
   cursor: grab;
   border-color: var(--ivory);
 }
-.rf-range input[type="range"]:focus-visible {
+.rf-range-row input[type="range"]:focus-visible {
   outline: 2px solid var(--sage-deep);
   outline-offset: 4px;
 }
 .rf-range-ends {
   display: flex;
+  margin-top: -2px;
   justify-content: space-between;
   font-size: 11px;
   color: var(--sage-muted);
