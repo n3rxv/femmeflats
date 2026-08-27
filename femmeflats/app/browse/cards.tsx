@@ -54,7 +54,10 @@ export function IdentityCard({ p }: { p: Profile }) {
         <span className="deck-eyebrow">01<i>/05</i></span>
         <h2 className="font-display sp-id-name">{p.name}<em>{p.age}</em></h2>
         <div className="sp-id-place"><Pin /> {p.locality}, {CITY}</div>
-        <div className="sp-id-active"><i style={{ background: p.activeDot }} />{p.activeStatus}</div>
+        <span className="sp-id-active" data-live={p.activeStatus.includes("today")}>
+          <i style={{ background: p.activeDot, boxShadow: `0 0 0 3px ${p.activeDot}26` }} />
+          {p.activeStatus}
+        </span>
       </div>
 
       <p className="font-display sp-id-quote">&ldquo;{p.bio}&rdquo;</p>
