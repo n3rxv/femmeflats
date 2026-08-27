@@ -268,7 +268,6 @@ export default function RapidfirePage() {
                 <button
                   className="btn-primary"
                   style={ctaStyle}
-                  disabled={!answers[card.key]}
                   onClick={() => {
                     const [lo, hi] = budget(card, answers);
                     goNext({ ...session, answers: { ...answers, [card.key]: `${lo}-${hi}` } });
