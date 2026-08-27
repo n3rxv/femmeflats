@@ -925,18 +925,41 @@ body {
   font-weight: 700;
   letter-spacing: -0.01em;
 }
+/* A tick that says what it means on hover. Pinned right, so the label opens
+   leftwards into the photo instead of pushing the badge off the card. */
 .gc-check {
   position: absolute;
   top: 8px;
   right: 8px;
-  display: grid;
-  place-items: center;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 100px;
   background: var(--sage-deep);
   color: var(--ivory);
   border: 1.5px solid rgba(248, 246, 240, 0.5);
+  transition: padding 0.22s ease;
+}
+.gc-check svg { flex-shrink: 0; }
+/* Animating max-width rather than width, since the label has no fixed size. */
+.gc-check b {
+  max-width: 0;
+  margin-right: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: max-width 0.24s ease, margin-right 0.24s ease;
+}
+.gc-check:hover { padding: 0 5px 0 10px; }
+.gc-check:hover b { max-width: 60px; margin-right: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-check, .gc-check b { transition: none; }
 }
 .gc-active {
   position: absolute;

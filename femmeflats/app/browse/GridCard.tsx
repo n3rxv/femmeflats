@@ -12,8 +12,11 @@ export default function GridCard({ p, onOpen }: { p: Profile; onOpen: () => void
         <img src={p.photo} alt="" />
         <span className="gc-match">{p.match}%</span>
         {p.verified && (
-          <span className="gc-check" title="Verified">
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.5}>
+          <span className="gc-check">
+            {/* Always in the DOM, just clipped — so it reads to a screen
+                reader without needing a title that would double up. */}
+            <b>Verified</b>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </span>
