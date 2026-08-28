@@ -1964,6 +1964,17 @@ body {
   border: 1px solid rgba(168, 184, 168, 0.32);
 }
 .chat-bubble p { font-size: 13.5px; line-height: 1.5; color: var(--sage-dark); }
+
+/* A photo is the message, so the bubble shrinks to a frame around it. */
+.chat-bubble[data-image="true"] { padding: 5px 5px 3px; }
+.chat-bubble[data-image="true"] img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.chat-bubble[data-image="true"] .chat-meta { padding: 0 6px 2px; }
 .chat-bubble[data-me="true"] {
   border-radius: 16px 16px 5px 16px;
   background: var(--sage-deep);
@@ -2036,7 +2047,27 @@ body {
   border-top: 1px solid rgba(168, 184, 168, 0.3);
   background: rgba(248, 246, 240, 0.6);
 }
-.chat-compose input {
+/* Label wrapping a hidden file input: keeps the click target a real control
+   without styling the input, which barely takes styling. */
+.chat-attach {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--sage-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.chat-attach:hover { background: rgba(107, 127, 107, 0.1); color: var(--sage-deep); }
+.chat-attach:focus-within {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 2px;
+}
+.chat-attach input { display: none; }
+
+.chat-compose > input {
   flex: 1;
   min-width: 0;
   border: 1.5px solid rgba(168, 184, 168, 0.45);
@@ -2049,8 +2080,8 @@ body {
   outline: none;
   transition: border-color 0.15s;
 }
-.chat-compose input:focus { border-color: var(--sage-deep); }
-.chat-compose input::placeholder { color: var(--sage-mid); }
+.chat-compose > input:focus { border-color: var(--sage-deep); }
+.chat-compose > input::placeholder { color: var(--sage-mid); }
 .chat-compose button {
   display: grid;
   place-items: center;

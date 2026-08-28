@@ -10,6 +10,8 @@ export type Msg = {
   day: "Today" | "Yesterday";
   read?: boolean;
   reacted?: boolean;
+  /* Object URL for a picked photo. Images only — no files, no video. */
+  image?: string;
 };
 
 export type Thread = {

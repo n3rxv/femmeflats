@@ -13,6 +13,9 @@ export default function ChatPage() {
   const [openId, setOpenId] = useState<number | null>(THREADS[0].profileId);
   const [draft, setDraft] = useState("");
   const feed = useRef<HTMLDivElement>(null);
+  /* Object URLs outlive the picker, so they're released when the page goes. */
+  const blobs = useRef<string[]>([]);
+  useEffect(() => () => blobs.current.forEach(URL.revokeObjectURL), []);
 
   const active = threads.find((t) => t.profileId === openId) ?? null;
 
@@ -35,20 +38,34 @@ export default function ChatPage() {
       )
     );
 
+  const push = (msg: Omit<Msg, "id">) => {
+    if (!active) return;
+    setThreads((ts) =>
+      ts.map((t) =>
+        t.profileId !== active.profileId
+          ? t
+          : { ...t, messages: [...t.messages, { ...msg, id: `${t.profileId}-${t.messages.length}-${msg.at}` }] }
+      )
+    );
+  };
+
+  const pickPhotos = (e: React.ChangeEvent<HTMLInputElement>) => {
+    /* accept="image/*" is only a hint to the picker — it can be overridden
+       there and ignored by a drop — so the type is checked again here. */
+    const images = Array.from(e.target.files ?? []).filter((f) => f.type.startsWith("image/"));
+    images.forEach((file) => {
+      const url = URL.createObjectURL(file);
+      blobs.current.push(url);
+      push({ from: "me", text: "", image: url, at: "now", day: "Today", read: false });
+    });
+    /* Cleared so picking the same photo twice fires change again. */
+    e.target.value = "";
+  };
+
   const send = () => {
     const text = draft.trim();
     if (!text || !active) return;
-    const msg: Msg = {
-      id: `${active.profileId}-${active.messages.length}`,
-      from: "me",
-      text,
-      at: "now",
-      day: "Today",
-      read: false,
-    };
-    setThreads((ts) =>
-      ts.map((t) => (t.profileId === active.profileId ? { ...t, messages: [...t.messages, msg] } : t))
-    );
+    push({ from: "me", text, at: "now", day: "Today", read: false });
     setDraft("");
   };
 
@@ -121,8 +138,13 @@ export default function ChatPage() {
                     <div className="chat-day"><span>{m.day}</span></div>
                   )}
                   <div className="chat-line" data-me={m.from === "me"} data-reacted={!!m.reacted}>
-                    <div className="chat-bubble" data-me={m.from === "me"}>
-                      <p>{m.text}</p>
+                    <div className="chat-bubble" data-me={m.from === "me"} data-image={!!m.image}>
+                      {m.image ? (
+                        /* eslint-disable-next-line @next/next/no-img-element -- an object URL from the file picker, which next/image can't take */
+                        <img src={m.image} alt="Photo sent in this chat" />
+                      ) : (
+                        <p>{m.text}</p>
+                      )}
                       <span className="chat-meta">
                         {m.at}
                         {m.from === "me" && <Ticks read={m.read ?? false} />}
@@ -145,6 +167,14 @@ export default function ChatPage() {
             </div>
 
             <footer className="chat-compose">
+              <label className="chat-attach" title="Send a photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
+                  <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
+                  <circle cx="8.5" cy="9.5" r="1.6" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 16.5l4.8-4.3a2 2 0 012.7 0l3.3 3 1.7-1.5a2 2 0 012.7 0l2 1.8" />
+                </svg>
+                <input type="file" accept="image/*" multiple onChange={pickPhotos} aria-label="Send a photo" />
+              </label>
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
