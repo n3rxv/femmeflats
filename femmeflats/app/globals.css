@@ -1940,20 +1940,31 @@ body {
   color: var(--sage-muted);
 }
 
+/* row-reverse rather than margin-left: auto, so the react button lands on the
+   far side of the bubble from its tail without a second rule. */
+.chat-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.chat-line[data-me="true"] { flex-direction: row-reverse; }
+/* A chip hangs below the bubble, so a reacted line needs the clearance. */
+.chat-line[data-reacted="true"] { margin-bottom: 18px; }
+
 /* Asymmetric corner on the tail side, which is what makes a bubble read as
    coming from someone rather than as a rounded box. */
 .chat-bubble {
+  position: relative;
   max-width: min(66%, 520px);
   width: fit-content;
   padding: 9px 14px 7px;
   border-radius: 16px 16px 16px 5px;
   background: var(--ivory);
   border: 1px solid rgba(168, 184, 168, 0.32);
-  margin-bottom: 7px;
 }
 .chat-bubble p { font-size: 13.5px; line-height: 1.5; color: var(--sage-dark); }
 .chat-bubble[data-me="true"] {
-  margin-left: auto;
   border-radius: 16px 16px 5px 16px;
   background: var(--sage-deep);
   border-color: var(--sage-deep);
@@ -1971,6 +1982,50 @@ body {
 }
 .chat-bubble[data-me="true"] .chat-meta { color: rgba(248, 246, 240, 0.7); }
 .chat-ticks { display: inline-flex; }
+
+/* Hidden until the line is hovered, the way both apps keep reactions out of
+   the reading experience. Focus reveals it too, or it's unreachable by keyboard. */
+.chat-react {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sage-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.16s, background 0.16s, color 0.16s;
+}
+.chat-line:hover .chat-react,
+.chat-react:focus-visible { opacity: 1; }
+.chat-react:hover { background: rgba(107, 127, 107, 0.12); color: var(--sage-deep); }
+.chat-react[aria-pressed="true"] { opacity: 1; color: var(--sand-dark); }
+
+.chat-react-chip {
+  position: absolute;
+  bottom: -12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 100px;
+  background: var(--ivory);
+  border: 1px solid rgba(168, 184, 168, 0.45);
+  box-shadow: 0 2px 8px rgba(45, 58, 45, 0.1);
+  color: var(--sand-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+.chat-bubble[data-me="true"] .chat-react-chip { left: auto; right: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-react { transition: none; }
+}
 .chat-ticks[data-read="true"] { color: #A9C7E8; }
 
 .chat-compose {

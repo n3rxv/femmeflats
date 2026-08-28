@@ -26,6 +26,15 @@ export default function ChatPage() {
     setThreads((ts) => ts.map((t) => (t.profileId === id ? { ...t, unread: 0 } : t)));
   };
 
+  const react = (msgId: string) =>
+    setThreads((ts) =>
+      ts.map((t) =>
+        t.profileId !== openId
+          ? t
+          : { ...t, messages: t.messages.map((m) => (m.id === msgId ? { ...m, reacted: !m.reacted } : m)) }
+      )
+    );
+
   const send = () => {
     const text = draft.trim();
     if (!text || !active) return;
@@ -111,12 +120,25 @@ export default function ChatPage() {
                   {(i === 0 || active.messages[i - 1].day !== m.day) && (
                     <div className="chat-day"><span>{m.day}</span></div>
                   )}
-                  <div className="chat-bubble" data-me={m.from === "me"}>
-                    <p>{m.text}</p>
-                    <span className="chat-meta">
-                      {m.at}
-                      {m.from === "me" && <Ticks read={m.read ?? false} />}
-                    </span>
+                  <div className="chat-line" data-me={m.from === "me"} data-reacted={!!m.reacted}>
+                    <div className="chat-bubble" data-me={m.from === "me"}>
+                      <p>{m.text}</p>
+                      <span className="chat-meta">
+                        {m.at}
+                        {m.from === "me" && <Ticks read={m.read ?? false} />}
+                      </span>
+                      {m.reacted && (
+                        <span className="chat-react-chip"><Thumb /> 1</span>
+                      )}
+                    </div>
+                    <button
+                      className="chat-react"
+                      onClick={() => react(m.id)}
+                      aria-pressed={!!m.reacted}
+                      aria-label={m.reacted ? "Remove reaction" : "Like this message"}
+                    >
+                      <Thumb />
+                    </button>
                   </div>
                 </div>
               ))}
@@ -144,6 +166,14 @@ export default function ChatPage() {
         )}
       </div>
     </div>
+  );
+}
+
+function Thumb() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M7 10.5V20H4.5A1.5 1.5 0 013 18.5v-6.5A1.5 1.5 0 014.5 10.5zM7 10.5l3.8-7.2a1.6 1.6 0 013 .9l-.7 4.3h4.6a2 2 0 012 2.4l-1.3 6.5a2 2 0 01-2 1.6H7z" />
+    </svg>
   );
 }
 

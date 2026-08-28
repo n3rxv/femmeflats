@@ -9,6 +9,7 @@ export type Msg = {
   at: string;
   day: "Today" | "Yesterday";
   read?: boolean;
+  reacted?: boolean;
 };
 
 export type Thread = {
