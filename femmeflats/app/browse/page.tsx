@@ -78,7 +78,7 @@ export default function BrowsePage() {
             <Heart filled={saved.includes(p.id)} />
             {saved.includes(p.id) ? "Wishlisted" : "Wishlist"}
           </button>
-          <Link href="/signup" className="act act-primary">
+          <Link href="/chat" className="act act-primary">
             <Bubble /> Chat with {p.name.split(" ")[0]}
           </Link>
         </div>

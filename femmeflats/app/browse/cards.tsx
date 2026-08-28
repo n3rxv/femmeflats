@@ -117,7 +117,7 @@ export function InfoCard({ index, p }: { index: number; p: Profile }) {
             <span className="font-display">{rentLow(p)}<i>to</i>{rentHigh(p)}</span>
             <small>per month, per person</small>
           </div>
-          <Rows rows={[["Area", `${p.locality}, ${CITY}`], ["Setup", p.lookingFor], ["Move-in", p.moveIn]]} />
+          <Rows rows={[["Area", `${p.locality}, ${CITY}`], ["Setup", p.lookingFor]]} />
         </Face>
       );
 
