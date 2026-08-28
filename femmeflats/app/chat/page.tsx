@@ -102,7 +102,7 @@ export default function ChatPage() {
                   {profileOf(active).locality}, {CITY} · Last seen {profileOf(active).lastSeen}
                 </span>
               </div>
-              <Link href="/browse" className="chat-head-view">View profile</Link>
+              <Link href={`/browse?profile=${active.profileId}`} className="chat-head-view">View profile</Link>
             </header>
 
             <div className="chat-feed" ref={feed}>
@@ -132,7 +132,7 @@ export default function ChatPage() {
               />
               <button onClick={send} disabled={!draft.trim()} aria-label="Send">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 12l16-8-6 8 6 8z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20 12L4 4l6 8-6 8z" />
                 </svg>
               </button>
             </footer>

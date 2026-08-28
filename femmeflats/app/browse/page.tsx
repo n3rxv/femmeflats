@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import GridCard from "./GridCard";
 import { IdentityCard, InfoCard, INFO_LABELS } from "./cards";
@@ -19,9 +19,21 @@ const SORTS = [
 
 /* Sort on the ceiling one way and the floor the other, so each order answers
    the question it's actually asked. */
+/* Arriving from a chat's "View profile". Read through useSyncExternalStore so
+   hydration matches the prerendered HTML — and not useSearchParams, which
+   would need a Suspense boundary here for one query string. */
+const subscribe = () => () => {};
+const readParam = () => new URLSearchParams(window.location.search).get("profile");
+
 export default function BrowsePage() {
   const [sort, setSort] = useState<(typeof SORTS)[number]["key"]>("match");
-  const [open, setOpen] = useState<number | null>(null);
+  /* undefined means untouched, so the URL still decides; null means she
+     closed it and the URL shouldn't reopen it. */
+  const [open, setOpen] = useState<number | null | undefined>(undefined);
+  const param = useSyncExternalStore(subscribe, readParam, () => null);
+  const fromUrl = Number(param);
+  const openId =
+    open !== undefined ? open : fromUrl && PROFILES.some((p) => p.id === fromUrl) ? fromUrl : null;
   const [saved, setSaved] = useState<number[]>([]);
 
   const sorted = useMemo(() => {
@@ -35,8 +47,8 @@ export default function BrowsePage() {
   const openProfile = (id: number) => setOpen(id);
 
   /* ── Opened profile: all five cards laid out at once ──────────────── */
-  if (open !== null) {
-    const p = PROFILES.find((x) => x.id === open)!;
+  if (openId !== null) {
+    const p = PROFILES.find((x) => x.id === openId)!;
 
     return (
       <Shell saved={saved.length}>
