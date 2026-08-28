@@ -167,21 +167,21 @@ export default function ChatPage() {
             </div>
 
             <footer className="chat-compose">
-              <label className="chat-attach" title="Send a photo">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
-                  <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
-                  <circle cx="8.5" cy="9.5" r="1.6" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 16.5l4.8-4.3a2 2 0 012.7 0l3.3 3 1.7-1.5a2 2 0 012.7 0l2 1.8" />
-                </svg>
-                <input type="file" accept="image/*" multiple onChange={pickPhotos} aria-label="Send a photo" />
-              </label>
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-                placeholder={`Message ${profileOf(active).name.split(" ")[0]}`}
-                aria-label="Message"
-              />
+              <div className="chat-field">
+                <input
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === "Enter") send(); }}
+                  placeholder={`Message ${profileOf(active).name.split(" ")[0]}`}
+                  aria-label="Message"
+                />
+                <label className="chat-attach" title="Send a photo">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" />
+                  </svg>
+                  <input type="file" accept="image/*" multiple onChange={pickPhotos} aria-label="Send a photo" />
+                </label>
+              </div>
               <button onClick={send} disabled={!draft.trim()} aria-label="Send">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M20 12L4 4l6 8-6 8z" />

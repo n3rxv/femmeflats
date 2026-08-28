@@ -2048,12 +2048,13 @@ body {
   background: rgba(248, 246, 240, 0.6);
 }
 /* Label wrapping a hidden file input: keeps the click target a real control
-   without styling the input, which barely takes styling. */
+   without styling the input, which barely takes styling. Sits inside the
+   field, where Telegram puts its clip. */
 .chat-attach {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   border-radius: 50%;
   color: var(--sage-muted);
@@ -2061,27 +2062,34 @@ body {
   transition: background 0.15s, color 0.15s;
 }
 .chat-attach:hover { background: rgba(107, 127, 107, 0.1); color: var(--sage-deep); }
-.chat-attach:focus-within {
-  outline: 2px solid var(--sage-deep);
-  outline-offset: 2px;
-}
+.chat-attach:focus-within { outline: 2px solid var(--sage-deep); outline-offset: 1px; }
 .chat-attach input { display: none; }
 
-.chat-compose > input {
+.chat-field {
   flex: 1;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px 0 18px;
   border: 1.5px solid rgba(168, 184, 168, 0.45);
   border-radius: 100px;
-  padding: 12px 18px;
   background: var(--ivory);
+  transition: border-color 0.15s;
+}
+.chat-field:focus-within { border-color: var(--sage-deep); }
+.chat-field > input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 0;
   font-family: 'Inter', sans-serif;
   font-size: 13.5px;
   color: var(--sage-dark);
-  outline: none;
-  transition: border-color 0.15s;
 }
-.chat-compose > input:focus { border-color: var(--sage-deep); }
-.chat-compose > input::placeholder { color: var(--sage-mid); }
+.chat-field > input::placeholder { color: var(--sage-mid); }
 .chat-compose button {
   display: grid;
   place-items: center;
