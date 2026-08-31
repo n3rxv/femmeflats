@@ -14,6 +14,7 @@
   --ivory: #F8F6F0;
   --sand: #C4A882;
   --sand-dark: #A8895E;
+  --nav-h: 65px;
 }
 
 * {
@@ -44,6 +45,8 @@ body {
   scroll-snap-align: start;
   height: 100dvh;
   overflow: hidden;
+  /* the nav is fixed and overlays the top of every section */
+  padding-top: var(--nav-h);
 }
 
 /* Search bar */
@@ -209,4 +212,65 @@ body {
   .story-card {
     min-width: 200px;
   }
+}
+
+/* Screen 2 match cards */
+.match-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(45, 58, 45, 0.10);
+}
+
+/* Deck: front card swipes off to the left, then reappears at the back of the fan.
+   Final frame matches DECK_SLOTS[3] so the card lands exactly on the back slot. */
+@keyframes swipeToBack {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+    opacity: 1;
+    z-index: 60;
+  }
+  38% {
+    transform: translate(-230px, -34px) rotate(-20deg) scale(1);
+    opacity: 0;
+    z-index: 60;
+  }
+  39% {
+    transform: translate(96px, -45px) rotate(12deg) scale(0.88);
+    opacity: 0;
+    z-index: 5;
+  }
+  100% {
+    transform: translate(96px, -45px) rotate(12deg) scale(0.88);
+    opacity: 0.9;
+    z-index: 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes swipeToBack {
+    0%, 100% {
+      transform: translate(96px, -45px) rotate(12deg) scale(0.88);
+      opacity: 0.9;
+      z-index: 5;
+    }
+  }
+}
+
+/* Filter / quick-search chips */
+.chip-btn {
+  background: var(--ivory);
+  border: 1.5px solid rgba(168, 184, 168, 0.6);
+  color: var(--sage-deep);
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.chip-btn:hover {
+  background: var(--sage);
+  border-color: var(--sage-deep);
+  color: var(--sage-dark);
 }
